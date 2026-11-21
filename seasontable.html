@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <!-- <script type="text/javascript" src="common.js" charset="UTF-8"></script> -->
 <script type="text/javascript" src="../utilities.js"></script>
+<script type="text/javascript" src="../common.js"></script>
+
 <html lang="zh-Hant">
 
 <head>
@@ -32,6 +34,26 @@
   <div id="table-container">Loading...</div>
 
   <script>
+
+    var items =
+        [
+          "日期",
+          "聚會",
+          "領會",
+          "領詩",
+          "助唱(1)",
+          "助唱(2)",
+          "Piano",
+          "Drums",
+          "Bass",
+          "Guitar",
+          "音控",
+          "PPT",
+          "直播",
+          "獻詩",
+          "總招待"
+        ];
+
 
     const url = '/seasontable';//'./seasontable.json';//'/seasontable';
 
@@ -76,7 +98,20 @@
         */
     }
     
+    function copy() {
+      
+    }
 
+    function clickdate(date) {
+      //
+      let obj = json[date];
+      let string = date + "\n";// + json[items[0]];
+      for (let i = 1; i < items.length; i++) {
+        let content = obj[items[i]];//_data[items[i]];
+        string += items[i] + ":" + content + "\n";
+      }
+      copyToBoard(string); //alert(string);
+    }
 
     function clickname(_name) {
       name = _name;
@@ -88,24 +123,6 @@
     }
 
     function renderTable(data) {
-      let items =
-        [
-          "日期",
-          "聚會",
-          "領會",
-          "領詩",
-          "助唱(1)",
-          "助唱(2)",
-          "Piano",
-          "Drums",
-          "Bass",
-          "Guitar",
-          "音控",
-          "PPT",
-          "直播",
-          "獻詩",
-          "總招待"
-        ];
 
       const table = document.createElement("table");
       const thead = document.createElement("thead");
@@ -135,6 +152,9 @@
         datecell.style.textAlign = 'center';
         datecell.textContent = date;
         row.appendChild(datecell);
+        datecell.addEventListener('click', function() { //alert("The clicked cell contains: " + this.innerHTML);
+            clickdate(date);//data[date]);
+        });
         for (let i = 1; i < items.length; i++) {
           const cell = document.createElement("td");
           let content = data[date][items[i]];
@@ -147,10 +167,11 @@
           }
           cell.style.textAlign = 'center';
           cell.textContent = content;
-          cell.addEventListener('click', function() {
-            //alert("The clicked cell contains: " + this.innerHTML);
-            clickname(content);
-          });
+            
+            cell.addEventListener('click', function() { //alert("The clicked cell contains: " + this.innerHTML);
+              clickname(content);
+            });
+          
           row.appendChild(cell);
         }
       });

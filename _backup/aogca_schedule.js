@@ -4,8 +4,8 @@ const SHEET_SETTING = "setting";
 const SHEET_RESTORE = "restore";
 const SHEET_NOTICE = "notice";
 
-const URL_RESTORE = "https://abeliu.idv.tw/getservicejson.php"; //"http://54.169.169.141/json/sheet.json";
-const URL_SENDBACK = "https://abeliu.idv.tw/getservicejson.php"; //"http://54.169.169.141/json/sheet.json";
+const URL_RESTORE =  "https://tpcbot.abeliu.idv.tw/api/service-table";//"https://abeliu.idv.tw/getservicejson.php";
+const URL_SENDBACK = "https://tpcbot.abeliu.idv.tw/api/service-table";//"https://abeliu.idv.tw/getservicejson.php";
 const SIGNKEY = "H[~)UN?@xnjoCTT94IZS";
 
 var ssheet = null;
