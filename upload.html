@@ -5,114 +5,262 @@
 <head>
     <meta charset="UTF-8" />
     <title>上傳要用的檔案</title>
-    <link rel="stylesheet" href="ui_green.css" />
+    <!--link rel="stylesheet" href="ui_green.css" /-->
     <style>
+        /* ===== 只改外觀：不更動任何 HTML 結構與 JavaScript ===== */
+        :root {
+            --bg: #0f172a;
+            --panel: #1e293b;
+            --panel-2: #273449;
+            --line: #334155;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --accent: #3b82f6;
+            --accent-2: #2563eb;
+            --accent-soft: rgba(59, 130, 246, .16);
+            --danger: #f87171;
+            --radius: 14px;
+            --shadow: 0 6px 20px rgba(0, 0, 0, .35);
+        }
+
+        [hidden] { display: none !important; }
+
+        html, body {
+            margin: 0;
+            height: 100%;
+            background: linear-gradient(135deg, #0b1222 0%, #0f172a 50%, #111c33 100%) fixed;
+            color: var(--text);
+            font-family: "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+
+        /* ---------- 版面 ---------- */
         .wrapper {
             display: grid;
-            gap: 0px;
-
-            grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
-            grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
-
+            grid-template-columns: 300px minmax(0, 1.3fr) minmax(0, 1fr);
+            grid-template-rows: auto minmax(0, 1fr);
+            gap: 16px;
             width: 100%;
             height: 100vh;
+            padding: 16px;
         }
 
+        .topleft, .topcenter, .topright, .left, .right {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin: 0;
+            color: var(--text);
+            line-height: normal;
+            font-size: 14px;
+        }
+
+        .topleft { border-top: 3px solid #3b82f6; }
+        .topcenter { border-top: 3px solid #3b82f6; }
+        .topright { border-top: 3px solid #3b82f6; }
+
+        .topleft   { grid-column: 1; grid-row: 1; padding: 14px; text-align: center; }
+        .topcenter { grid-column: 2; grid-row: 1; padding: 16px 18px; text-align: left; }
+        .topright  { grid-column: 3; grid-row: 1; padding: 16px 18px; text-align: left; }
+        .left      { grid-column: 1; grid-row: 2; padding: 12px; overflow-y: auto; }
+        .right     { grid-column: 2 / 4; grid-row: 2; padding: 16px; overflow-y: auto; }
+
+        .topcenter p, .topright p { margin: 0 0 10px; }
+
+        /* ---------- 拖放區 ---------- */
         #drop-zone {
-            width: 80%;
-            height: 80%;
-            border: 2px dashed #ffffff;
+            width: 100%;
+            height: 100%;
+            min-height: 150px;
+            margin: 0;
+            padding: 18px 12px;
+            border: 2px dashed #475569;
+            border-radius: 12px;
+            background: var(--accent-soft);
+            color: var(--text);
+            font-family: inherit;
+            line-height: 1.8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: border-color .2s, background .2s;
+        }
+        #drop-zone br { display: none; }
+        #drop-zone::before {
+            content: "⬆";
+            font-size: 30px;
+            line-height: 1;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+        #drop-zone:hover {
+            border-color: var(--accent);
+            background: rgba(59, 130, 246, .24);
+        }
+        #drop-zone label:first-child { font-size: 16px; font-weight: 600; cursor: pointer; }
+        #msg, #filename { font-size: 12px; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        progress {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 85%;
+            height: 8px;
+            margin: 6px 0 2px;
+            border: none;
+            border-radius: 99px;
+            background: #0f172a;
+            overflow: hidden;
+        }
+        progress::-webkit-progress-bar { background: #0f172a; border-radius: 99px; }
+        progress::-webkit-progress-value { background: linear-gradient(90deg, var(--accent-2), var(--accent)); border-radius: 99px; }
+        progress::-moz-progress-bar { background: linear-gradient(90deg, var(--accent-2), var(--accent)); border-radius: 99px; }
+
+        /* ---------- 表單 ---------- */
+        .topcenter label {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--muted) !important;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 9px 12px;
+            background: #0f172a;
+            color: var(--text);
+            border: 1px solid var(--line);
             border-radius: 10px;
-            text-align: center;
-            line-height: 30px;
-            color: #ffffff;
-            font-family: sans-serif;
-            margin: 10px auto;
+            font: inherit;
+            font-size: 14px !important;
+            outline: none;
+            resize: vertical;
+            transition: border-color .15s, box-shadow .15s;
+        }
+        input[type="text"]::placeholder, textarea::placeholder { color: #64748b; }
+        input[type="text"]:focus, textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
         }
 
-        .topleft {
-            grid-column: 1 / 18;
-            grid-row: 1 / 12;
-            background-color: #00aa00;
-            text-align: center;
-            line-height: 20vh;
-            color: white;
-            font-size: 16px;
+        /* ---------- 上方按鈕 ---------- */
+        .topcenter button, .topright button {
+            padding: 9px 16px;
+            margin: 0 6px 8px 0;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: #fff;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: filter .15s, transform .05s;
         }
+        .topcenter button:hover, .topright button:hover { filter: brightness(1.12); }
+        .topcenter button:active, .topright button:active { transform: translateY(1px); }
 
-        .topcenter {
-            grid-column: 18 / 36;
-            grid-row: 1 / 12;
-            margin: 5px;
-            border: 0px solid;
-            background-color: #008000;
-            text-align: left;
-            color: #007000;
-            font-size: 12px;
-            /* line-height: 20vh; */
+        #reload { background: #273449; border-color: #475569; color: #e2e8f0; }
+        #reload::before { content: "⟳ "; }
+        #delbtn { background: transparent !important; border-color: var(--danger); color: var(--danger); }
+        #delbtn:hover { background: var(--danger) !important; color: #fff; filter: none; }
+
+        #selfile {
+            display: block;
+            margin-top: 6px;
+            padding: 10px 12px;
+            min-height: 60px;
+            background: #0f172a;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            color: var(--muted) !important;
+            text-align: left !important;
+            font-size: 12px !important;
+            line-height: 1.6;
+            word-break: break-all;
         }
+        #selfile:empty::before { content: "尚未選擇檔案"; color: #64748b; }
 
-        .topright {
-            grid-column: 36 / 49;
-            grid-row: 1 / 12;
-            margin: 0px;
-            border: 2px solid;
-            background-color: #005000;
-            text-align: center;
-            color: #007000;
-            font-size: 12px;
-            /* line-height: 20vh; */
-        }
-
-        .left {
-            grid-column: 1 / 15;
-            grid-row: 12 / 49;
-            background-color: #707070;
-            /* text-align: center; */
-            /* line-height: 80vh; */
-            font-size: 24px;
-
-            box-sizing: border-box;
-            /* padding: 5px; */
-            flex: 1;
-            overflow-y: auto;
-            /* position: fixed; */
-        }
-
-        .right {
-            grid-column: 15 / 49;
-            grid-row: 12 / 49;
-            background-color: #909090;
-            overflow-y: auto;
-            /*text-align: center;*/
-            /*line-height: 80vh;*/
-            /* font-size: 20px; */
-            /* box-sizing: border-box; */
-            /* flex: 1; */
-            /* overflow: auto; */
-        }
-
-        .toggle-group {
-            /* margin-bottom: 5px; */
-            background-color: transparent;
-        }
+        /* ---------- 共用按鈕（toggle） ---------- */
+        .toggle-group { background: transparent; }
+        .toggle-group br { display: none; }
 
         .toggle-group button {
-            padding: 10px 10px;
-            /* margin: 5px; */
-            border: 2px solid;
-            /* cursor: pointer; */
-            /* border-radius: 6px; */
-
-            background: #007000;
-            color: #00aa00;
-            border-color: #00aa00;
+            font: inherit;
+            color: var(--text);
+            background: var(--panel-2);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background .15s, border-color .15s, transform .1s, box-shadow .15s;
+        }
+        .toggle-group button:hover { border-color: #475569; background: #2d3b52; }
+        .toggle-group .active,
+        .toggle-group .active:hover {
+            color: #ffffff;
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, .35);
         }
 
-        .toggle-group .active {
-            background: #007000;
-            color: #00ff00;
-            border-color: #00ff00;
+        /* 左側：日期資料夾 */
+        .left::before {
+            content: "資料夾";
+            display: block;
+            padding: 4px 6px 10px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .1em;
+        }
+        #togglediv { display: flex; flex-direction: column; gap: 6px; }
+        #togglediv button {
+            width: 100% !important;
+            font-size: 15px !important;
+            text-align: left;
+            padding: 10px 14px;
+        }
+
+        /* 右側：檔案格狀 */
+        #togglediv2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 14px;
+        }
+        #togglediv2 button {
+            width: auto !important;
+            height: 170px !important;
+            padding: 8px;
+            font-size: 13px !important;
+            line-height: 1.4;
+            overflow: hidden;
+            word-break: break-all;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        #togglediv2 button:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+        #togglediv2 button img {
+            border-radius: 6px;
+            background: #0f172a;
+            pointer-events: auto;
+        }
+
+        /* 捲軸 */
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 99px; border: 2px solid var(--panel); }
+        ::-webkit-scrollbar-track { background: transparent; }
+
+        /* 窄螢幕 */
+        @media (max-width: 900px) {
+            .wrapper { grid-template-columns: 1fr; grid-template-rows: auto; height: auto; min-height: 100vh; }
+            .topleft, .topcenter, .topright, .left, .right { grid-column: 1; grid-row: auto; }
+            .left { max-height: 240px; }
         }
     </style>
 </head>
