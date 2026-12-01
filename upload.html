@@ -259,7 +259,7 @@
         ::-webkit-scrollbar-track { background: transparent; }
 
         /* 窄螢幕 */
-        @media (max-width: 900px) {
+        @media (max-width: 900px) and (hover: none) and (pointer: coarse) {
             .wrapper { grid-template-columns: 1fr; grid-template-rows: auto; height: auto; min-height: 100vh; }
             .topleft, .topcenter, .topright, .left, .right { grid-column: 1; grid-row: auto; }
             .left { max-height: 240px; }
@@ -269,7 +269,7 @@
     <!-- 手機自適應補充樣式：只新增覆寫，不修改原有 HTML / CSS / JavaScript -->
     <style>
         /* 平板與手機：改為單欄垂直排列 */
-        @media (max-width: 900px) {
+        @media (max-width: 900px) and (hover: none) and (pointer: coarse) {
             html, body {
                 height: auto;
                 min-height: 100%;
@@ -354,7 +354,7 @@
         }
 
         /* 一般手機 */
-        @media (max-width: 600px) {
+        @media (max-width: 600px) and (hover: none) and (pointer: coarse) {
             .wrapper {
                 padding: 8px;
                 gap: 9px;
@@ -416,7 +416,7 @@
         }
 
         /* 極窄手機 */
-        @media (max-width: 360px) {
+        @media (max-width: 360px) and (hover: none) and (pointer: coarse) {
             #togglediv2 {
                 grid-template-columns: minmax(0, 1fr);
             }
