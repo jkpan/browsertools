@@ -8,8 +8,9 @@ const os = require('os');
 //const sqlite3 = require('sqlite3').verbose();
 //const express = require('express');
 
-const sync_Bible = require('./_obj_Bible'); //('./_sync_Bible')
+//const sync_Bible = require('./_obj_Bible'); //('./_sync_Bible')
 const sync_lyrics = require('./_obj_lyrics'); //('./_sync_lyrics')
+const sync_wsconn = require('./_obj_wsconn'); //('./_sync_universe')
 const sync_camera = require('./_obj_camera'); //('./_sync_camera')
 //const sync_camera_signal = require('./_obj_camera_signal');
 const sync_tally = require('./_tally');
@@ -227,11 +228,12 @@ function webservice(req, res) {
   switch (url) {
 
     //經文
-    case '/synscripture': sync_Bible.synscripture(req, res); return;
-    case '/restorescripture': sync_Bible.restorescripture(req, res); return;
+    case '/synscripture': sync_wsconn.synscripture(req, res); return;
+    //sync_Bible.synscripture(req, res); return;
+    case '/restorescripture': sync_wsconn.restorescripture(req, res); return;
 
     //歌詞
-    case '/synclyrics': sync_lyrics.synclyrics(req, res); return;
+    case '/synclyrics': sync_wsconn.synclyrics(req, res); return;
     case '/actionlyrics': sync_lyrics.lyricsBaseAction(req, res); return;
 
     //設定存檔
@@ -276,10 +278,7 @@ function webservice(req, res) {
       break;
   }
 
-  if (url.startsWith('/synscripture_get')) {
-    sync_Bible.synscripture_get(url, res);
-    return;
-  }
+  //if (url.startsWith('/synscripture_get')) { sync_Bible.synscripture_get(url, res); return;}
 
   if (url === '/') {
     const redirect = '/index.html';
@@ -365,17 +364,27 @@ function startService() {
       //let ip = req.socket.remoteAddress;
       let url = req.url;
 
+      if (url.startsWith('/wsconn')) {
+        let user = url.substring('/wsconn/'.length);
+        if (user && user.length >= 1)
+          sync_wsconn.addClient2Map(user, ws);
+      }
+
+      /*
       if (url.startsWith('/Bible')) {
         let user = url.substring('/Bible/'.length);
         if (user && user.length >= 1)
           sync_Bible.addClient2Map(user, ws);
       }
-
+      */
+      
+      /*
       if (url.startsWith('/Song')) {
         let user = url.substring('/Song/'.length);
         if (user && user.length >= 1)
           sync_lyrics.addClient2Map(user, ws);
       }
+      */
 
 
       if (url.startsWith('/Camera')) {
@@ -413,6 +422,7 @@ function startService() {
 }
 
 function printInfo() {
+  /*
   let info_b = sync_Bible.getInfo();
   let info_l = sync_lyrics.getInfo();
   info_b.forEach(function (_info) {
@@ -421,6 +431,7 @@ function printInfo() {
   info_l.forEach(function (_info) {
     println(_info);
   });
+  */
 }
 
 function tuiPrepare() {
@@ -480,12 +491,12 @@ function createService() {
       return;
     }
 
-    if (msg.type === 'syncBible') {
-      sync_Bible.syncFromWorker(msg);
+    if (msg.type === 'syncBible') {//sync_Bible.syncFromWorker(msg);
+      sync_wsconn.syncFromWorker(msg);
       return;
     }
     if (msg.type === 'syncSong') {
-      sync_lyrics.syncFromWorker(msg);
+      sync_wsconn.syncFromWorker(msg);
       return;
     }
     if (msg.type === 'syncTally') {

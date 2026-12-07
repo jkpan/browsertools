@@ -340,7 +340,7 @@ function ajax_sync() {
   if (username == null) return;
 
   _ajax({
-    song: subtitles, //song,
+    song: subtitles,
     phase: phase,
     line: line,
     blank: doblank,
@@ -387,9 +387,8 @@ function saveAction2Local() {
   }
 
   let key = 'save progress';
-  //let value = song + ' ' + phase + ' ' + line + ' ' + doblank;
   let obj = {
-    song: subtitles, //song,
+    song: subtitles,
     phase: phase,
     line: line,
     blank: doblank
@@ -644,7 +643,7 @@ function printPhase() {
 
     }
 
-    if (phase > 0) { //song > 0 && 
+    if (phase > 0) {
       ctx.fillStyle = 'rgb(0,200,0)';
       ctx.font = fontsize / 2 + "px " + fontFamily;
       ctx.fillText('[' + subtitles[0][0] + ' ' + phase + '/' + (subtitles.length - 1) + ']',
@@ -670,7 +669,7 @@ function printPhase() {
 
     }
 
-    if (phase > 0) { //song > 0
+    if (phase > 0) {
 
       //ctx.fillStyle = mode == 2?'yellow':'rgb(0,240,0)';
       ctx.fillStyle = 'rgb(0,200,0)';
@@ -1418,6 +1417,9 @@ function synctrls() {
 
 function restoreFromJson(obj) {
   if (!obj) return;
+
+  if (obj.type != 'syncSong') return;
+  
   if (sync_type != 4 && obj.filter !== filterword) return;
   
   if (!obj.song) return;
@@ -1493,9 +1495,14 @@ function initWebsocket() {
     }
   }
 
+  /*
   ws = port == 443 ?
     new WebSocket(`wss://${serverDomain}/Song/${username}`) :
     new WebSocket(`ws://${serverDomain}:${port}/Song/${username}`);
+  */
+  ws = port == 443 ?
+    new WebSocket(`wss://${serverDomain}/wsconn/${username}`) :
+    new WebSocket(`ws://${serverDomain}:${port}/wsconn/${username}`);
 
   ws.onopen = function () {
     console.log('Connected to server');

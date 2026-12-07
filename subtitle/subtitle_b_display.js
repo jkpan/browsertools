@@ -1189,10 +1189,9 @@ function jumpwoanim(ps) {
   let r = [];
   for (var i = 1; i < SONGS.length; i++) {
     if (ps[0] == SONGS[i][0][0] || ps[0] == i) {
-      r[0] = i;//song = i;
-      //subtitles = SONGS[i];
-      r[1] = ps[1];//phase = ps[1];
-      r[2] = ps[2];//line =  ps[2];
+      r[0] = i;
+      r[1] = ps[1];
+      r[2] = ps[2];
       break;
     }
   }
@@ -1266,7 +1265,6 @@ function _playVersus() {
 function _targetAnim() {
   let step = 1;
   if (song != t_song) {
-    //song = ;//Math.ceil(song + (t_song - song) * 0.25);
     if (Math.abs(t_song - song) >= 10) step = 10;
     if (song > t_song) {
       song -= step;
@@ -1320,7 +1318,7 @@ function jump2preset4Anim(ps) {
   if (song != t_song) {
     phase = 0;
     line = 0;
-  } else { //song == t_song
+  } else {
     if (phase != t_phase)
       line = 0;
   }

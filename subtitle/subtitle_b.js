@@ -756,17 +756,23 @@ function initWebsocket() {
     }
   }
 
+  /*
   ws = port == 443 ?
     new WebSocket(`wss://${serverDomain}/Bible/${username}`) :
     new WebSocket(`ws://${serverDomain}:${port}/Bible/${username}`);
+  */
+  ws = port == 443 ?
+    new WebSocket(`wss://${serverDomain}/wsconn/${username}`) :
+    new WebSocket(`ws://${serverDomain}:${port}/wsconn/${username}`);
   //console.log('ws://' + serverDomain + ':' + port + '/Bible' + (username == 'guest'?'':'/' + username));
   ws.onopen = function () {
     console.log('Connected to server');
     ws.send('Hello - from 聖經 client');
   };
   ws.onmessage = function (event) {
-    console.log('Received:', event.data);
-    restoreFromJson(JSON.parse(event.data));
+    let obj = JSON.parse(event.data);
+    console.log('[Bible] Received JSON:', obj);
+    restoreFromJson(obj);
   };
   ws.onclose = function () {
     console.log('Connection closed');
@@ -851,7 +857,14 @@ function ajax_sync() {
 }
 
 function restoreFromJson(res) {
+
+  if (res.type != 'syncBible') {
+    console.log('Unknown message type:', res.type);
+    return;
+  }
+
   if (res.filter != filterword) return;
+  
   let volume = res.vlm;
   let chapter = res.chp;
   let verse = res.ver;
@@ -860,7 +873,9 @@ function restoreFromJson(res) {
 }
 
 function ajax_restore() {
-  if (username == null) return;
+  if (username == null) {
+    return;
+  }
   _ajax({
     "action": "restore",
     "user": username
@@ -879,11 +894,10 @@ function ajax_restore() {
 var sync_type = 0;
 
 var funcInterval;
-//function restoreActionFromServer() {ajax_restore();}
+
 function startRestoreFromServerInterval() {
   if (funcInterval) stopActionInterval();
   ajax_restore();
-  //funcInterval = window.setInterval(ajax_restore, 200);
 }
 function startRestoreInterval() {
   if (funcInterval) stopActionInterval();
@@ -970,8 +984,6 @@ function restoreAnim(volume, chapter, verse, _doblank) {
 }
 
 function restoreActionFromLocal() {
-
-  //ajax_restore(); return;
 
   let key = 'save action';
   let value = localStorage.getItem(key);
@@ -2163,7 +2175,6 @@ function _targetAnim() {
   let step = 1;
   let pre = song;
   if (song != t_song) {
-    //song = ;//Math.ceil(song + (t_song - song) * 0.25);
     if (Math.abs(t_song - song) >= 10) step = 10;
     if (song > t_song) {
       song -= step;
@@ -2230,7 +2241,7 @@ function jump2preset4Anim(ps) {
   if (song != t_song) {
     phase = 0;
     line = 0;
-  } else { //song == t_song
+  } else {
     if (phase != t_phase)
       line = 0;
   }
@@ -2517,11 +2528,15 @@ function keyboard(e) {
       ctx.globalAlpha = 1.0;
       break;
     case 'KeyJ':
+      ajax_restore();
+      return;
+      /*
       if (sync_type == 1)
         restoreActionFromLocal();
       else if (sync_type > 1 && sync_type != 6)
         ajax_restore();
       return;
+      */
     case 'Tab':
       speakCurrent();
       return;
@@ -3356,4 +3371,14 @@ if (readParam('action') === 'play') {
   init();
   _repaint();
 
+}
+
+if (username == null) {
+  doChk().then((result) => {
+    if (result.state > 0) 
+      username = result.username;
+    //if (result.state == 1) setMsg_3();
+  }).catch(error => {
+    console.error('Error:', error);
+  });
 }
