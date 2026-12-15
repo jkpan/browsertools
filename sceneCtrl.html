@@ -25,47 +25,57 @@
 
 <body style="background-color: darkgray;">
 
-    <h2>Dashboard</h2>
+    <h2>Dashboard 1</h2>
 
     <input id="filter_dash" type="text"></input>
     <br>
 
-    <button onclick="sendRequest('S0')">S0</button>
-    <button onclick="sendRequest('S1')">S1</button>
-    <button onclick="sendRequest('S2')">S2</button>
-
-    <button onclick="sendRequest('S3')">S3</button>
-    <button onclick="sendRequest('S4')">S4</button>
-    <button onclick="sendRequest('S5')">S5</button>
+    <button onclick="sendRequest('S0', 'filter_dash')">S0</button>
+    <button onclick="sendRequest('S1', 'filter_dash')">S1</button>
+    <button onclick="sendRequest('S2', 'filter_dash')">S2</button>
+    <button onclick="sendRequest('S3', 'filter_dash')">S3</button>
+    <button onclick="sendRequest('S4', 'filter_dash')">S4</button>
+    <button onclick="sendRequest('S5', 'filter_dash')">S5</button>
 
     <hr>
 
-    <h2>Wipe</h2>
+    <h2>Dashboard 2</h2>
+
+    <input id="filter_dash_2" type="text"></input>
+    <br>
+
+    <button onclick="sendRequest('S0', 'filter_dash_2')">S0</button>
+    <button onclick="sendRequest('S1', 'filter_dash_2')">S1</button>
+    <button onclick="sendRequest('S2', 'filter_dash_2')">S2</button>
+    <button onclick="sendRequest('S3', 'filter_dash_2')">S3</button>
+    <button onclick="sendRequest('S4', 'filter_dash_2')">S4</button>
+    <button onclick="sendRequest('S5', 'filter_dash_2')">S5</button>
+
+    <hr>
+
+    <h2>即時內容</h2>
 
     <input id="filter_wipe" type="text"></input>
     <br>
 
-    <button onclick="sendRequest('1')">1</button>
-    <button onclick="sendRequest('2')">2</button>
-    <button onclick="sendRequest('3')">3</button>
+    <button onclick="sendRequest('1', 'filter_wipe')">1</button>
+    <button onclick="sendRequest('2', 'filter_wipe')">2</button>
+    <button onclick="sendRequest('3', 'filter_wipe')">3</button>
 
-    <button onclick="sendRequest('4')">4</button>
-    <button onclick="sendRequest('5')">5</button>
-    <button onclick="sendRequest('6')">6</button>
+    <button onclick="sendRequest('4', 'filter_wipe')">4</button>
+    <button onclick="sendRequest('5', 'filter_wipe')">5</button>
+    <button onclick="sendRequest('6', 'filter_wipe')">6</button>
 
-    <button onclick="sendRequest('7')">7</button>
-    <button onclick="sendRequest('8')">8</button>
-    <button onclick="sendRequest('9')">9</button>
+    <button onclick="sendRequest('7', 'filter_wipe')">7</button>
+    <button onclick="sendRequest('8', 'filter_wipe')">8</button>
+    <button onclick="sendRequest('9', 'filter_wipe')">9</button>
 
     <div id="result">Server 回應會顯示在這裡</div>
 
     <script>
-        async function sendRequest(action) {
+        async function sendRequest(action, filterId) {
 
-            let filter_dash = document.getElementById('filter_dash').value;
-            let filter_wipe = document.getElementById('filter_wipe').value;
-
-            let filter = action.startsWith('S') ? filter_dash : filter_wipe;
+            let filter = document.getElementById(filterId).value;
 
             const payload = {
                 action: action,
