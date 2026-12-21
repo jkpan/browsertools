@@ -489,9 +489,11 @@
         const selfile = document.getElementById('selfile');
 
         var user = 'guest';
+        var authstate = 0;
         var folders = [];
         var activeFile = '';
         var activeFolder = '';
+
 
         async function readtxt(url) {
             try {
@@ -541,7 +543,7 @@
         }
 
         function deleteFile() {
-            if (!activeFolder || activeFolder.trim().length != 8) return;
+            //if (!activeFolder || activeFolder.trim().length != 8) return;
             if (!activeFile || activeFile.trim().length == 0) return;
             if (!confirm("確定要刪除?")) return;
             
@@ -663,14 +665,6 @@
                 //selfile.innerText = decodeURIComponent(new URL(activeFile).pathname);
             });
 
-            /*
-            img.addEventListener("click", (e) => {
-                const group = document.querySelector(".toggle-group2");
-                group.querySelectorAll("button").forEach(btn => btn.classList.remove("active2"));
-                //alert(e.target.parentNode);
-                e.target.parentNode.classList.add("active2");
-            });
-            */
 
             return btn;
         }
@@ -864,13 +858,19 @@
 
             document.getElementById("prog").value = 0;
 
-            const formData = new FormData();
+            const formData = new FormData(); //console.log('authstate:' + authstate + ', activeFolder:' + activeFolder);
+                        
             formData.append('file', file);
 
             filename.innerText = file.name;
 
             const xhr = new XMLHttpRequest();
             xhr.open('POST', '/upload');
+
+            if (authstate == 1 && activeFolder && activeFolder.trim().startsWith('!')) {
+                if (confirm("上傳" + file.name + "至'" + activeFolder + "'?")) 
+                    xhr.setRequestHeader("destfolder", encodeURIComponent(activeFolder));                
+            }
 
             xhr.upload.onprogress = function (e) {
                 if (e.lengthComputable) {
@@ -933,35 +933,17 @@
             });
         });
 
-
-        //listFiles('20250718');
-
-        /*
-        function uploadFiles(files) {
-            const formData = new FormData();
-            for (const file of files) {
-                formData.append('file', file);
-            }
-
-            fetch('/upload', {
-                method: 'POST',
-                body: formData
-            })
-                .then(res => res.text())
-                .then(text => msg.innerText = text)
-                .catch(err => msg.innerText = 'Upload failed.');
-        }
-        */
-
         function handleLogin(resultJson) {
             if (resultJson.state == 0) { //不支援cgi
                 document.getElementById('alldiv').hidden = true;
+                authstate = 0;
                 return;
             }
             if (resultJson.state == 2) { //半權限
                 document.getElementById('delbtn').hidden = true;
+                authstate = 2;
             } else { //state == 1 //全權限
-
+                authstate = 1;
             }
         }
 
