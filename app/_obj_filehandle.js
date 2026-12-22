@@ -234,15 +234,15 @@ function uploadFile(req, res) {
     //maxFileSize: 209715200,
   });
 
-  let dir = makeTodayFolder();
-
-  form.parse(req, (err, fields, files) => {
-
-    let _dir = null;
-    if (req.headers['destfolder']) {
+  let _dir = null;
+  if (req.headers['destfolder']) {
       _dir = path.join(uploadDir,  decodeURIComponent(req.headers['destfolder']));// uploadDir + '/' + decodeURIComponent(req.headers['destfolder']);
       println('#上傳# destfolder: ' + _dir);
-    }
+  }
+
+  _dir = _dir == null?makeTodayFolder():_dir;
+
+  form.parse(req, (err, fields, files) => {
 
     if (err) {
       res.writeHead(500);
@@ -254,7 +254,7 @@ function uploadFile(req, res) {
 
     const promises = uploaded.map(file => {
       const oldPath = file.filepath;
-      const newPath = path.join(_dir == null?dir:_dir, file.originalFilename || 'upload_' + Date.now());
+      const newPath = path.join(_dir, file.originalFilename || 'upload_' + Date.now());
       println('#上傳# ' + oldPath + ' ... ' + newPath);
       return fs.promises.rename(oldPath, newPath);
     });
