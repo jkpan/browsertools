@@ -163,51 +163,22 @@ function processImg() {
   <html>
     <head>
       <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
-      <style>
-        body {
-          margin: 0px;
-          height: 100%;
-          background-color:rgb(55, 55, 55);
-        }
-        input[type=text] {
-          width:60%;
-          border:2px solid #aaa;
-          border-radius: 4px;
-          margin: 2% 2%;
-          outline: none;
-          padding: 8px;
-          box-sizing: border-box;
-        }
-        input[type=text]:focus {
-          border-color: dodgerblue;
-          box-shadow: 0 0 8px 0 dodgerblue;
-        }
-        select {
-          border:2px solid #aaa;
-          border-radius: 4px;
-          margin: 2% 2%;
-          outline: none;
-          padding: 8px;
-          box-sizing: border-box;
-        }
-        .effect {
-          filter: invert(100%); /* blur(1px) ;*/
-        }
-      </style>
+    <link rel="stylesheet" href="../css/theme.css" />
       </head>   
-  <body onload="showLEDLegend()">
+  <body class="theme-ui page-ledgen" onload="showLEDLegend()">
+<div class="page">
     
-    <div style="margin: 2% 2%;">  
+    <div class="panel">  
       <!--input id="banner_size" type="hidden" value="128" /-->
       <img id="legend" />
       <br/>
       <input type="text" id="txt" name="myfield" value="Hello!😎" placeholder=""/>
     <br/>
 
-    <label style="color:#ff0000;size: 48px;">Color</label>
+    <label class="muted">Color</label>
     <input type="color" id="txtc_0" value="#ffffff">
 
-    <label style="color:#ff0000;size: 48px;">Font Size</label>
+    <label class="muted">Font Size</label>
     <select name="fsize" id="fsize" onchange="showLEDLegend()">
       <option value="48">48</option>
       <option value="60">60</option>
@@ -226,7 +197,7 @@ function processImg() {
 
     </select>
 
-    <label style="color:#ff0000;size: 48px;">LED Size</label>
+    <label class="muted">LED Size</label>
       <select name="Lsize" id="Lsize" onchange="showLEDLegend()"></select>
       <script>
         var select = document.getElementById("Lsize");
@@ -241,7 +212,7 @@ function processImg() {
           sel++;
         }
       </script>
-    <label style="color:#ff0000;size: 48px;">Gap</label>
+    <label class="muted">Gap</label>
       <select name="Gap" id="Gap" onchange="showLEDLegend()"></select>
       <script>
         var select = document.getElementById("Gap");
@@ -258,17 +229,17 @@ function processImg() {
       </script>
       
       <input type="checkbox" id="round" value="0" onchange="showLEDLegend()" checked>
-      <label for="cbox1" style="color:#ff0000;size: 48px;">Round</label>
+      <label for="cbox1" class="muted">Round</label>
 
       <br/>
 
-      <button type="button" id="go" style="margin: 2% 2%;width:30%;height:40px;border:2px #ff0000;" onclick="showLEDLegend()">Generate by text</button>
+      <button type="button" id="go" class="btn-primary" onclick="showLEDLegend()">Generate by text</button>
 
       <br/>
       <br/>
 
       <input type="file" id="img" /> 
-      <button type="button" id="imgo" style="margin: 2% 2%;width:30%;height:40px;border:2px #ff0000;" onclick="processImg()">Generate by image</button>   
+      <button type="button" id="imgo" class="btn-primary" onclick="processImg()">Generate by image</button>   
 
       <br/>
       <br/>
@@ -916,7 +887,8 @@ function processImg() {
       
     </div>
 
-  </body>
+  </div>
+</body>
   
 </html>
 

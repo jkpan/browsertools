@@ -5,97 +5,28 @@
     <meta name="viewport"
         content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width, height=device-height"
         charset="UTF-8" />
-    <link rel="stylesheet" href="ui_green.css" />
-    <style>
-        body {
-            color: rgb(0, 255, 0);
-            height: 100%;
-            width: 100%;
-            background-color: rgb(80, 80, 80);
-            margin: 5%;
-            /* transparent; border: 2px solid rgb(0, 255, 0);*/
-        }
-
-        ::-webkit-scrollbar {
-            display: none;
-        }
-
-        hr {
-            width: 120%;
-        }
-
-        input[type=file] {
-            border: 2px solid;
-            border-color: rgb(0, 255, 0);
-            box-shadow: 0 0 8px 0 rgb(0, 255, 0);
-            background: rgb(0, 150, 0);
-            background-color: rgb(0, 150, 0);
-            color: rgb(0, 255, 0);
-        }
-
-        img {
-            display: block;
-            margin: 0 auto;
-        }
-
-        a {
-            color: #00ff00;
-        }
-
-        .ctrl {
-            width: 90%;
-            height: 400px;
-            border: none;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .drop-area {
-            width: 90%;
-            height: 200px;
-            border: 2px dashed #0f0;
-            border-radius: 8px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-        }
-
-
-        .dots {
-            position: absolute;
-            top: 0%;
-            /* 距離視窗頂部 10% */
-            left: 0;
-            /* 依需求可調整 */
-            background-color: darkgrey;
-            width: 100%;
-            height: 50px;
-            vertical-align: middle;
-        }
-    </style>
+    <link rel="stylesheet" href="css/theme.css" />
 </head>
 
-<body>
+<body class="theme-ui page-newurlctrl">
 
     <div id="dots" class="dots"></div>
-
-    <br>
+    <div class="panel">
     <input id="filter_wipe" type="text"></input>
-    <button id="timerbtn" style="background-color: green;" type="button" onclick="startStopTimer()">start/stop timer</button>
+    <button id="timerbtn" type="button" onclick="startStopTimer()">start/stop timer</button>
     <!-- <button style="background-color: maroon;" type="button" onclick="stopTimer()">stop timer</button> -->
     <br>
 
-    <button style="background-color: red;" type="button" onclick="clean()">Remove</button>
+    <button class="btn-danger" type="button" onclick="clean()">Remove</button>
     &nbsp;
-    <button style="background-color: blue;" id="aBtn" onclick="setSlideAnim()">a2</button>
+    <button id="aBtn" onclick="setSlideAnim()">a2</button>
     &nbsp;
-    <button style="background-color: blue;" onclick="window.opener.blank(true)">blank</button>
-    <button style="background-color: blue;" onclick="window.opener.blank(false)">show</button>
-    <button style="background-color: blue;" onclick="window.opener.bgTransparent()">透明</button>
+    <button onclick="window.opener.blank(true)">blank</button>
+    <button onclick="window.opener.blank(false)">show</button>
+    <button onclick="window.opener.bgTransparent()">透明</button>
     &nbsp;
-    <button style="background-color: blue;" onclick="window.opener.goSubMoveRight();updateDots();">◀️</button>
-    <button style="background-color: blue;" onclick="window.opener.goAddMoveLeft();updateDots();">▶️</button>
+    <button onclick="window.opener.goSubMoveRight();updateDots();">◀️</button>
+    <button onclick="window.opener.goAddMoveLeft();updateDots();">▶️</button>
     <p></p>
     <button onclick="urlGo('./subtitle/subtitle.html?action=play&mode=2', 'lyric')">歌詞</button>
     <button onclick="urlGo('./subtitle/subtitle_b.html?action=play&colorsel=1&verseCount=2', 'Bible')">聖經</button>
@@ -111,11 +42,9 @@
     <button onclick="urlGo('dashboard.html', 'dash2')">Dash 2</button>
     <button onclick="urlGo('dashboard.html', 'dash3')">Dash 3</button>
     <!-- <button onclick="urlGo('tabs.html', 'tabs')">頁籤</button> -->
-    <button onclick="openLib()" style="background-color: #000000;">圖庫</button>
-    <p></p>
-
-    <hr align="left" style="width:90%" />
-
+    <button onclick="openLib()">圖庫</button>
+    </div>
+    <div class="panel">
     <div class="drop-area" ondrop="dropHandler(event)" ondragover="dragOverHandler(event)"
         onclick="openFile('allfile')">
         <p>
@@ -140,7 +69,7 @@
     <br>
     <textarea id="ppt_url" name="mytext" rows="5"></textarea>
     <P></P>
-    <button type="button" onclick="urlGo()">OK</button>
+    <button class="btn-primary" type="button" onclick="urlGo()">OK</button>
     <P></P>
     <ul>
         <li><a href="javascript:googleSlidesRemoveBar()">Google簡報若不要出現下方功能bar, '嵌入'用的url後方要加上'&rm=minimal'</a>
@@ -309,9 +238,8 @@
 
     </script>
 
-    <hr align="left" style="width:90%" />
-
-    <p></p>
+    </div>
+    <div class="panel">
     <button onclick="divGo('./subtitle/subtitle.html?action=ctrl&mode=2', 'frame_song', 'div_song')">歌詞控制</button>
     <button
         onclick="divGo('./subtitle/subtitle_b.html?action=ctrl&colorsel=1&verseCount=2', 'frame_Bible', 'div_Bible')">經文控制</button>
@@ -323,6 +251,7 @@
     <div id="div_Bible" hidden>
         <iframe id="frame_Bible" class="ctrl"></iframe>
     </div>
+</div>
 </body>
 
 </html>

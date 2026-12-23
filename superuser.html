@@ -8,65 +8,25 @@
     <meta charset="UTF-8">
     <title>新增使用者</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
-    <link rel="stylesheet" href="ui_green.css" />
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            display: flex;
-            /* justify-content: center; */
-            /* align-items: center; */
-            height: 100vh;
-            background-color: #00aa00;
-        }
-
-        .container {
-            top: 10%;
-            background: #fff;
-            padding: 10%;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            /* width: 300px; */
-            background-color: #00dd00;
-        }
-
-        h2 {
-            text-align: center;
-        }
-
-        input {
-            width: 80%;
-            padding: 8px;
-            margin: 8px 0;
-        }
-
-        button:hover {
-            background: #0056b3;
-        }
-
-        .right-to-left {
-            margin-right: 5%;
-            direction: rtl;
-            text-align: right;
-        }
-    </style>
+    <link rel="stylesheet" href="css/theme.css" />
 </head>
 
-<body>
+<body class="theme-ui page-superuser">
+<div class="page">
 
     <div class="right-to-left">
         &nbsp;
-        <label id="__username" style="color:#0f0;" hidden="true"></label>
+        <label id="__username" hidden="true"></label>
         &nbsp;
-        <label id="__login" style="border: 1px solid #0f0;color: #00ff00;" hidden="true" onclick="login()">Sign
+        <label id="__login" hidden="true" onclick="login()">Sign
             in</label>
         &nbsp;
-        <label id="__logout" style="border: 1px solid #0f0;color: #00ff00" hidden="true" onclick="logout()">Sign
+        <label id="__logout" hidden="true" onclick="logout()">Sign
             out</label>
         &nbsp;
     </div>
 
-    <div id="panel" class="container">
+    <div id="panel" class="panel">
         <h2>新增使用者</h2>
 
         <label>帳號：</label>
@@ -77,10 +37,11 @@
         <br>
         <input type="password" name="password" required>
         <br>
-        <button onclick="addUser()">註冊</button>
+        <button class="btn-primary" onclick="addUser()">註冊</button>
 
     </div>
 
+</div>
 </body>
 
 </html>

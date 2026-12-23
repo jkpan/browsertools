@@ -4,26 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <title>投影綠幕遠端控制</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-        }
-
-        button {
-            margin: 5px;
-            padding: 10px 20px;
-        }
-
-        #result {
-            margin-top: 20px;
-            padding: 10px;
-            border: 1px solid #ccc;
-            white-space: pre-wrap;
-        }
-    </style>
+    <link rel="stylesheet" href="css/theme.css" />
 </head>
 
-<body style="background-color: darkgray;">
+<body class="theme-ui page-scene">
+<div class="page">
+<div class="panel">
 
     <h2>Dashboard 1</h2>
 
@@ -37,7 +23,8 @@
     <button onclick="sendRequest('S4', 'filter_dash')">S4</button>
     <button onclick="sendRequest('S5', 'filter_dash')">S5</button>
 
-    <hr>
+    </div>
+<div class="panel">
 
     <h2>Dashboard 2</h2>
 
@@ -51,7 +38,8 @@
     <button onclick="sendRequest('S4', 'filter_dash_2')">S4</button>
     <button onclick="sendRequest('S5', 'filter_dash_2')">S5</button>
 
-    <hr>
+    </div>
+<div class="panel">
 
     <h2>即時內容</h2>
 
@@ -70,7 +58,9 @@
     <button onclick="sendRequest('8', 'filter_wipe')">8</button>
     <button onclick="sendRequest('9', 'filter_wipe')">9</button>
 
-    <div id="result">Server 回應會顯示在這裡</div>
+    </div>
+
+    <div id="result" class="panel">Server 回應會顯示在這裡</div>
 
     <script>
         async function sendRequest(action, filterId) {
@@ -106,6 +96,7 @@
         }
     </script>
 
+</div>
 </body>
 
 </html>

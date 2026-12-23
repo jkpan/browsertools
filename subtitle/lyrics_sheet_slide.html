@@ -3,114 +3,13 @@
 <html>
 
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- <meta name="viewport" content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width, height=device-height" -->
-    charset="UTF-8" />
-    <style>
-        html,
-        body {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-            /* 頁面不捲動 */
-            overflow: hidden;
-            /* position: fixed; */
-            background-color: #222;
-        }
-
-        /* 頁碼顯示 */
-        .dots {
-            position: fixed;
-            /* 固定定位 */
-            /* 距離視窗頂部 0 像素 */
-            left: 0;
-            bottom: 0;
-            /* transform: translateX(-50%); */
-            /* 距離視窗左側 0 像素 (可選) */
-            width: 100%;
-            height: 10%;
-            /* 寬度佔滿 (可選) */
-            z-index: 60;
-            display: flex;
-            gap: 10px;
-            background-color: rgba(0, 0, 0, 0.05);
-        }
-
-        .content {
-            position: absolute;
-            /* position: fixed; */
-            top: 0;
-            gap: 0px;
-            width: 100%;
-            height: 100%;
-            border: none;
-            overflow-y: auto;
-        }
-
-        .dot {
-            width: 25px;
-            height: 25px;
-            border-radius: 50%;
-            background: rgba(0, 200, 0, 0.3);
-            border-color: green;
-        }
-
-        .dot.active {
-            background: rgba(255, 0, 0, 0.5);
-            width: 35px;
-            border-radius: 999px;
-            transition: width 160ms;
-        }
-
-        .transDiv {
-
-            width: 100%;
-            height: 100%;
-            border: none;
-
-            position: absolute;
-            left: 0;
-            top: 0;
-
-            display: flex;
-
-            border-radius: 20px;
-
-            transition: all 0.5s;
-
-            /* 过渡动画 */
-            /* transform-origin: 0% 0%; */
-            /* transform: rotate(0deg); */
-
-            overflow-y: hidden;
-            overflow-x: hidden;
-        }
-
-        .btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 42px;
-            padding: 10px 15px;
-            background: rgba(0, 0, 0, 0.1);
-            cursor: pointer;
-            user-select: none;
-            color: rgba(255, 255, 255, 0.25);
-        }
-
-        .left {
-            left: 10%;
-        }
-
-        .right {
-            right: 10%;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" charset="UTF-8">
+    <link rel="stylesheet" href="../css/theme.css" />
 </head>
 
-<body>
+<body class="theme-stage page-sheet">
 
-    <div class="dots" style="background: transparent;">
+    <div class="dots nav">
         <div class="btn left">&lt;</div>
         <div class="btn right">&gt;</div>
     </div>

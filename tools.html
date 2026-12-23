@@ -3,52 +3,48 @@
 
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
-  <link rel="stylesheet" href="ui_green.css" />
-  <style>
-    body {
-      margin: 10px;
-    }
-
-    a {
-      color: #00ff00;
-    }
-  </style>
+    <link rel="stylesheet" href="css/theme.css" />
 </head>
 
-<body>
-  <br>
-  <br>
-  <br>
-  <br>
-  <hr size="8" align="left" width="33%" color="#007000">
-  <p></p>
-  <button onclick="runUrl2Parent('./dashboard.html')">Dashboard客製綠幕</button>
-  <button onclick="runUrl2Parent('./newurl_slides.html')">多個即時內容(簡易投影)</button>
-  <p></p>
-  <button onclick="runUrl2Parent('./subtitle/subtitle.html')">🎤</button>
-  <button onclick="runUrl2Parent('./subtitle/subtitle_b.html')">📖</button>
-  <button onclick="runUrl2Parent('./subtitle/subtitle_niv.html')">NIV</button>
-  <!-- <button onclick="runUrl2Parent('BPlay')">📖Play</button> -->
-  <!-- <button onclick="runUrl2Parent('iPlay')">🖼️Play</button> -->
-  <button onclick="runUrl2Parent('./newurl.html')">🌐</button>
-  <button onclick="runUrl2Parent('./led/clock.html')">🕗</button>
-  <!-- <button onclick="controlParent('swipe')">swipe</button> -->
-  <!-- <button onclick="controlParent('anim')">Anim</button> -->
-  <!-- <button onclick="controlParent('info')">Info</button> -->
-  <button onclick="runUrl2Parent('./tools/effect.html')">綜藝效果</button>
-  <button onclick="runUrl2Parent('./led/marquee.html')">LED跑馬燈</button>
-  <button onclick="runUrl2Parent('./tools/camera_receive.html')">📷</button>
-  <button onclick="runUrl2Parent('./tools/camera.html')">Camera led</button>
-  
-  <hr size="8" align="left" width="33%" color="#007000">
+<body class="theme-ui page-index page-tools">
+  <div class="page">
 
-    <a id="dl_0" href="./users/guest/tab_01.json" download style="display: none;">下载</a>
-    <a id="dl_1" href="./users/guest/tab_02.json" download style="display: none;">下载</a>
-    <a id="dl_2" href="./users/guest/tab_03.json" download style="display: none;">下载</a>
-    <a id="dl_3" href="./users/guest/tab_04.json" download style="display: none;">下载</a>
-    <a id="dl_4" href="./users/guest/tab_05.json" download style="display: none;">下载</a>
-    <button onclick="downloadFile()">下载設定</button>
-    <p></p>
+  <div class="panel">
+    <h2>投影</h2>
+    <div class="tiles">
+      <button class="tile btn-primary" onclick="runUrl2Parent('./dashboard.html')">Dashboard客製綠幕</button>
+      <button class="tile btn-primary" onclick="runUrl2Parent('./newurl_slides.html')">多個即時內容(簡易投影)</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>工具</h2>
+    <div class="tiles">
+      <button class="tile" onclick="runUrl2Parent('./subtitle/subtitle.html')">🎤</button>
+      <button class="tile" onclick="runUrl2Parent('./subtitle/subtitle_b.html')">📖</button>
+      <button class="tile" onclick="runUrl2Parent('./subtitle/subtitle_niv.html')">NIV</button>
+      <button class="tile" onclick="runUrl2Parent('./newurl.html')">🌐</button>
+      <button class="tile" onclick="runUrl2Parent('./led/clock.html')">🕗</button>
+      <button class="tile" onclick="runUrl2Parent('./tools/effect.html')">綜藝效果</button>
+      <button class="tile" onclick="runUrl2Parent('./led/marquee.html')">LED跑馬燈</button>
+      <button class="tile" onclick="runUrl2Parent('./tools/camera_receive.html')">📷</button>
+      <button class="tile" onclick="runUrl2Parent('./tools/camera.html')">Camera led</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>設定與說明</h2>
+    <a id="dl_0" href="./users/guest/tab_01.json" download hidden>下载</a>
+    <a id="dl_1" href="./users/guest/tab_02.json" download hidden>下载</a>
+    <a id="dl_2" href="./users/guest/tab_03.json" download hidden>下载</a>
+    <a id="dl_3" href="./users/guest/tab_04.json" download hidden>下载</a>
+    <a id="dl_4" href="./users/guest/tab_05.json" download hidden>下载</a>
+    <div class="tiles">
+      <button class="tile" onclick="downloadFile()">下载設定</button>
+      <a class="tile"
+      href="javascript:runUrl2Parent('https://docs.google.com/presentation/d/e/2PACX-1vTACMqqdWpFOdQYp1x518Gl7Oy_AQdSHFsSewEcVFOF9LkxKO6d7SCTJl5mkgqPg291kcSEI9vPNq4b/embed?start=false&loop=false&rm=minimal')">HELP
+      投影片</a>
+    </div>
     <script>
       function downloadFile() {
         document.getElementById('dl_0').click();
@@ -58,12 +54,9 @@
         document.getElementById('dl_4').click();
       }
     </script>
-    <!-- <a href="javascript:runUrl2Parent('./subtitle_b_display.html')">Bible display</a><p></p> -->
+  </div>
 
-    <a
-      href="javascript:runUrl2Parent('https://docs.google.com/presentation/d/e/2PACX-1vTACMqqdWpFOdQYp1x518Gl7Oy_AQdSHFsSewEcVFOF9LkxKO6d7SCTJl5mkgqPg291kcSEI9vPNq4b/embed?start=false&loop=false&rm=minimal')">HELP
-      投影片</a>
-    <p></p>
+  </div>
 </body>
 
 </html>

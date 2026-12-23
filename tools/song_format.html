@@ -3,43 +3,13 @@
 <html lang="en">
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
-    <link rel="stylesheet" href="../ui_green.css" />
-    <style>
-        .container {
-            display: flex;
-            height: 100vh;
-            /* 设置容器高度为视窗高度的100% */
-        }
-
-        body {
-            margin: 0px;
-            background-color: rgb(0, 128, 0);
-        }
-
-        .column {
-            flex: 1;
-            padding: 10px;
-            border: 0px solid #ccc;
-            box-sizing: border-box;
-            overflow: auto;
-        }
-
-        button {
-            font-size: 16px;
-            background-color: transparent;
-            color: #00ff00;
-            /*margin: 2% 2%;*/
-            /*width: 33%;*/
-            border: 2px solid;
-            vertical-align: middle;
-        }
-
-    </style>
+    <link rel="stylesheet" href="../css/theme.css" />
     <title>Three Independent Columns with Full Viewport Height</title>
 </head>
 
-<body>
-    <label style="color: rgb(0, 255, 0);"> </label>
+<body class="theme-ui page-songformat">
+<div class="page panel">
+    
     <textarea id="songtxt" rows="10">
 靈火繼焚燒
 
@@ -54,13 +24,14 @@
 靈火繼焚燒
   </textarea>
     <P></P>
-    <button onclick="textGo()"> Format </button>
+    <button class="btn-primary" onclick="textGo()"> Format </button>
     <P></P>
     <textarea id="result" rows="10" cols="50">
     </textarea>
     <P></P>
     <button type="button" onclick="copyFormat()">Copy</button>
     <P></P>
+</div>
 </body>
 
 </html>

@@ -6,50 +6,10 @@
 <head>
     <title>Camera</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
-    <style>
-        body {
-            margin: 0px;
-            height: 100%;
-            background-color: rgba(67, 67, 67, 0.0);
-            user-select: none;
-            -webkit-touch-callout: none;
-        }
-
-        main {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-        }
-
-        .box1 {
-            position: absolute;
-            top: 0;
-            left: 0;
-
-            background-color: rgba(255, 0, 0, 0.5);
-            z-index: 1;
-        }
-
-        .box2 {
-            position: absolute;
-            top: 0;
-            left: 0;
-
-            z-index: 2;
-        }
-
-        ::-webkit-scrollbar {
-            display: none;
-        }
-        .right-to-left {
-            margin-right: 5%;
-            direction: rtl;
-            text-align: right;
-        }
-    </style>
+    <link rel="stylesheet" href="../css/theme.css" />
 </head>
 
-<body>
+<body class="theme-stage page-cammobile">
 
     <!--div class="right-to-left">
         &nbsp;
@@ -69,7 +29,7 @@
 
     <canvas class="box2" id="canvas" width="400" height="200"></canvas>
     <p></p>
-    <button class="box2" id="record" style="font-size: 32;" onclick="startstop()">x</button>
+    <button class="box2" id="record" onclick="startstop()">x</button>
 
 </body>
 

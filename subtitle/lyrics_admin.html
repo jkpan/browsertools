@@ -6,124 +6,39 @@
 
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
-    <link rel="stylesheet" href="../ui_green.css" />
-    <style>
-        body {
-            margin: 10px;
-        }
-
-        .uploadzone {
-            width: 90%;
-            /*border: 2px dashed #ffffff;*/
-            border: none;
-            border-radius: 5px;
-            text-align: center;
-            line-height: 30px;
-            color: #ffffff;
-            margin: 10px;
-
-            display: none;
-            flex-wrap: wrap;
-            /* display: flex;*/
-            /* 啟用 Flexbox 佈局 */
-            /* flex-wrap: nowrap; 讓子元素在一行內排列，不換行 */
-            /* 或者使用 flex-wrap: wrap; 讓子元素可以自動換行 */
-            gap: 10px;
-            /* 設定子元素之間的間距 */
-
-        }
-
-        .drop-zone {
-            position: relative;
-            width: 72px;
-            height: 100px;
-            border: 2px dashed #ffffff;
-            border-radius: 5px;
-            text-align: center;
-            line-height: 30px;
-            color: #ffffff;
-            font-family: sans-serif;
-            margin: 10px;
-        }
-
-        .imgbtn {
-            width: 100px;
-            height: 100px
-        }
-
-        .top-right-button {
-            position: absolute;
-            top: 0px;
-            right: 0px;
-            background-color: red;
-            border: none;
-            padding: 2px 2px;
-            border-radius: 3px;
-            cursor: pointer;
-            font-size: 14px;
-        }
-
-        .toggle-group {
-            /* margin-bottom: 5px; */
-            background-color: transparent;
-        }
-
-        .toggle-group button {
-            padding: 10px 10px;
-            /* margin: 5px; */
-            border: 2px solid;
-            /* cursor: pointer; */
-            /* border-radius: 6px; */
-
-            background: #007000;
-            color: #00aa00;
-            border-color: #00aa00;
-        }
-
-        .toggle-group .active {
-            background: red;
-            color: #00ff00;
-            border-color: #00ff00;
-        }
-
-        .right-to-left {
-            margin-right: 5%;
-            direction: rtl;
-            text-align: right;
-        }
-    </style>
+    <link rel="stylesheet" href="../css/theme.css" />
     <title>Song editor</title>
 </head>
 
-<body>
+<body class="theme-ui page-lyricsadmin">
     <div class="right-to-left">
         &nbsp;
-        <label id="__username" style="color:#0f0;" hidden="true"></label>
+        <label id="__username" hidden="true"></label>
         &nbsp;
-        <label id="__login" style="border: 1px solid #0f0;color: #00ff00;" hidden="true" onclick="login()">Sign
+        <label id="__login" hidden="true" onclick="login()">Sign
             in</label>
         &nbsp;
-        <label id="__logout" style="border: 1px solid #0f0;color: #00ff00" hidden="true" onclick="logout()">Sign
+        <label id="__logout" hidden="true" onclick="logout()">Sign
             out</label>
         &nbsp;
     </div>
-    <br>
+    <div class="panel">
     <div id="tag"></div>
     <p></p>
-    <button id="setedit" style="background-color: rgb(0, 80, 0);" onclick="setEditable()" hidden="true">編輯資料庫</button>
-    <div id="prefixdiv" style="margin: 1%;" hidden="true">
+    <button id="setedit" onclick="setEditable()" hidden="true">編輯資料庫</button>
+    <div id="prefixdiv" hidden="true">
         <br>
-        <label style="color: rgb(0, 255, 0);">前綴: </label>
+        <label class="muted">前綴: </label>
         <input type="text" id="prefix">
         <p></p>
-        <label style="color: rgb(0, 255, 0);">名稱: </label>
+        <label class="muted">名稱: </label>
         <input type="text" id="cataname">
         <p></p>
-        <button style="background-color: rgb(0, 80, 0);" onclick="cataGo()">新增分類</button>
+        <button class="btn-primary" onclick="cataGo()">新增分類</button>
     </div>
 
-    <hr size="4" align="left" width="60%" color="#00aa00">
-    <button onclick="openAllTxt()" style="font-size: 20px;">全文檢索</button>
+    <hr>
+    <button onclick="openAllTxt()">全文檢索</button>
     <p></p>
 
 
@@ -484,36 +399,34 @@
 
     <p></p>
 
-    <div style="margin: 1%;">
+    <div>
         <div id="song_id_div" hidden="true">
-            <label style="color: rgb(0, 255, 0);">ID: </label>
-            <input id="song_id" type="text"
-                style="font-size: 20px; border: 2px solid rgb(0, 128, 0);background-color: rgb(0,255,0);">
+            <label class="muted">ID: </label>
+            <input id="song_id" type="text">
         </div>
         <a href="javascript:getUrl()">copy url</a>
         <a href="javascript:copyText()">copy text</a>
         <p></p>
         <textarea id="songtxt" rows="10"></textarea>
-        ||<button id="pptbtn" onclick="open4GenPPT()"
-            style="font-size: 20px;background: #b74b2e;color:white;border-color: white;">輸出PPT, Json</button>
-        <button id="addsong" style="background-color: magenta;" onclick="add2List()" hidden="true">歌單新增/修改</button>||
+        <button id="pptbtn" class="btn-primary" onclick="open4GenPPT()">輸出PPT, Json</button>
+        <button id="addsong" class="btn-primary" onclick="add2List()" hidden="true">歌單新增/修改</button>
         <p></p>
         <div id="editdiv" hidden="true">
-            <button style="background-color: rgb(0, 80, 0);" onclick="textGo()">加歌 / 修改</button>
+            <button class="btn-primary" onclick="textGo()">加歌 / 修改</button>
             <p></p>
             <button onclick="clearTxt()">清除</button>
             <p></p>
-            <button style="width: 10%;color: white;background-color: red;" onclick="delGo()">刪除</button>
+            <button class="btn-danger" onclick="delGo()">刪除</button>
         </div>
     </div>
     <p></p>
-    <hr size="4" align="left" width="60%" color="#00aa00">
+    <hr>
     <div>
         <div id="togglediv" class="toggle-group" data-group="1"></div>
         <!-- <button onclick="cleanKey()">調號搜尋</button> -->
         <!-- <div id="togglediv2" class="toggle-group" data-group="2"></div> -->
     </div>
-    <hr size="4" align="left" width="60%" color="#00aa00">
+    </div>
 
 
     <script>

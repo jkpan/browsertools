@@ -10,104 +10,11 @@
   <!--meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8"/-->
   <!-- |1|2|3|4|5|6|7|8| -->
   <!-- 1-2-3-4-5-6-7-8-9 -->
-  <link rel="stylesheet" href="ui_green.css" />
-  <style>
-    body {
-      margin: 0px;
-      height: 100%;
-      width: 100%;
-      background-color: rgb(50, 50, 50);
-    }
-
-    ::-webkit-scrollbar {
-      display: none;
-    }
-
-    .wrapper {
-      display: grid;
-      gap: 0px;
-
-      grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
-      grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
-
-      width: 100%;
-      height: 100vh;
-    }
-
-    .full {
-
-      grid-column: 1 / 49;
-      grid-row: 1 / 49;
-
-      user-select: none;
-
-      border-radius: 10px;
-
-      /*transform-origin: left center;*/
-
-    }
-
-    .ctrlfull {
-
-      grid-column: 1 / 49;
-      grid-row: 1 / 49;
-
-      user-select: none;
-      z-index: 90;
-
-    }
-
-    .btn_sel {
-      background-color: #00ff00;
-      color: #008800;
-      vertical-align: middle;
-      border-color: #00ee00;
-      border-radius: 4px;
-      /* height: 90%; */
-    }
-
-    .menuButton {
-      background-color: transparent;
-      border-color: #00ff00;
-      color: rgb(0, 255, 0);
-      border-radius: 4px;
-      opacity: 0.33;
-      position: fixed;
-      z-index: 100;
-    }
-
-    .sideMenu {
-      position: fixed;
-      top: 100%;
-      left: 0px;
-      /* 初始位置在左侧屏幕外 */
-      width: 100%;
-      height: 100px;
-      background-color: rgb(0, 90, 0);
-      color: #fff;
-
-      transition: top 0.3s;
-      /* 添加过渡效果 */
-      z-index: 99;
-
-      /* justify-content: center; 水平方向上居中 */
-      align-items: center;
-      /* 垂直方向上居中 */
-    }
-
-
-    .right-to-left {
-      margin-right: 5%;
-      /* margin-top: 95%; */
-      direction: rtl;
-      text-align: right;
-    }
-
-  </style>
+    <link rel="stylesheet" href="css/theme.css" />
   <title>dashboard</title>
 </head>
 
-<body>
+<body class="theme-stage page-dashboard">
 
   <div id="mainDiv" class="wrapper" style="background-color: #007000; opacity: 1.0;">
 
@@ -124,7 +31,7 @@
       &nbsp;
       &nbsp;
       <button id="editbtn" onclick="switchEditMode()">E.M.</button>
-      <label style="color: #00ee00;">|</label>
+      <label>|</label>
       <button onclick="spot2iframe('lyrics')">歌詞</button>
       <button onclick="spot2iframe('Bible')">聖經</button>
       <!-- <button onclick="spot2iframe('NIV')">NIV</button> -->
@@ -137,10 +44,10 @@
       <!-- <button onclick="spot2iframe('effect')">Effect</button> -->
       <!-- <button onclick="spot2iframe('time')">Time</button> -->
       <!-- <button onclick="spot2iframe('camrece')">cam</button> -->
-      <!-- <label style="color: #00ee00;">|</label> -->
+      <!-- <label>|</label> -->
       <!-- <button onclick="spot2iframe('dBoard')">客制</button> -->
       <!-- <button onclick="spot2iframe('tabs')">頁籤</button> -->
-      <label style="color: #00ee00;">|</label>
+      <label>|</label>
       <button onclick="_colorSwitch()">B/G</button>
       <input type="color" id="colorPicker" name="colorPicker" hidden="true" />
       <script>
@@ -177,27 +84,27 @@
       <!-- <button onclick="openCtrl(true)">Ctrl</button> -->
       <button onclick="openCtrl()">Ctrl</button>
       <!-- <button class="btn" id="oxBtn" onclick="sendOX()">o</button> -->
-      <label style="color: #00ee00;">|</label>
-      <!-- <button class="button2" onclick="openProfile()">#</button> -->
-      <!-- <button class="button2" onclick="downloadExpJson()">exp</button> -->
+      <label>|</label>
+      <!-- <button onclick="openProfile()">#</button> -->
+      <!-- <button onclick="downloadExpJson()">exp</button> -->
       <input type="file" id="profile" accept=".json" hidden="true" onchange="selectProfile(event)" />
-      <label style="color: #00ee00;">|</label>
+      <label>|</label>
       <button onclick="stateAction(0)">S0</button>
       <button onclick="stateAction(1)">S1</button>
       <button onclick="stateAction(2)">S2</button>
       <button onclick="stateAction(3)">S3</button>
       <button onclick="stateAction(4)">S4</button>
       <button onclick="stateAction(5)">S5</button>
-      <label style="color: #00ee00;">|</label>
-      <button style="opacity: 0.33;border-color: #00ff00;color: rgb(0, 255, 0);" onclick="sideClick()">x</button>
+      <label>|</label>
+      <button onclick="sideClick()">x</button>
 
       <!-- <div class="right-to-left"> -->
         &nbsp;
-        <label id="__username" style="color: #00ff00;" hidden="true"></label>
+        <label id="__username" hidden="true"></label>
         &nbsp;
-        <label id="__login" style="color: #00ff00; border: 1px solid;color:#00ff00" hidden="true" onclick="login()">Sign in</label>
+        <label id="__login" hidden="true" onclick="login()">Sign in</label>
         &nbsp;
-        <label id="__logout" style="color: #00ff00; border: 1px solid;border-color: #00ff00;" hidden="true" onclick="logout()">Sign out</label>
+        <label id="__logout" hidden="true" onclick="logout()">Sign out</label>
         &nbsp;
       <!-- </div> -->
 
@@ -207,26 +114,26 @@
       &nbsp;
       &nbsp;
       &nbsp;
-      <label style="color: #00ee00;">|</label>
-      <button class="button2" id="btn_preload_1" onclick="preloadSaved(1)">#1</button>
-      <button class="button2" id="btn_preload_2" onclick="preloadSaved(2)">#2</button>
-      <button class="button2" id="btn_preload_3" onclick="preloadSaved(3)">#3</button>
-      <button class="button2" id="btn_preload_4" onclick="preloadSaved(4)">#4</button>
-      <button class="button2" id="btn_preload_5" onclick="preloadSaved(5)">#5</button>
+      <label>|</label>
+      <button id="btn_preload_1" onclick="preloadSaved(1)">#1</button>
+      <button id="btn_preload_2" onclick="preloadSaved(2)">#2</button>
+      <button id="btn_preload_3" onclick="preloadSaved(3)">#3</button>
+      <button id="btn_preload_4" onclick="preloadSaved(4)">#4</button>
+      <button id="btn_preload_5" onclick="preloadSaved(5)">#5</button>
       <button onclick="openProfile()">#file</button>
       <button onclick="downloadExpJson()">#export</button>
-      <label style="color: #00ee00;">|</label>
-      <button id="saveBtn" class="button2" onclick="savefileByname()" hidden="true">save</button>
-      <label style="color: #00ee00;">-</label>
+      <label>|</label>
+      <button id="saveBtn" onclick="savefileByname()" hidden="true">save</button>
+      <label>-</label>
       <label id="preload_name"></label>
-      <label style="color: #00ee00;">-</label>
-      <button class="button2" id="saveasBtn" onclick="saveAsAction()" style="width:auto">save as</button>
+      <label>-</label>
+      <button id="saveasBtn" onclick="saveAsAction()" style="width:auto">save as</button>
 
-      <button class="button2" id="btn_save_1" onclick="savefile(1)" hidden>1^</button>
-      <button class="button2" id="btn_save_2" onclick="savefile(2)" hidden>2^</button>
-      <button class="button2" id="btn_save_3" onclick="savefile(3)" hidden>3^</button>
-      <button class="button2" id="btn_save_4" onclick="savefile(4)" hidden>4^</button>
-      <button class="button2" id="btn_save_5" onclick="savefile(5)" hidden>5^</button>
+      <button id="btn_save_1" onclick="savefile(1)" hidden>1^</button>
+      <button id="btn_save_2" onclick="savefile(2)" hidden>2^</button>
+      <button id="btn_save_3" onclick="savefile(3)" hidden>3^</button>
+      <button id="btn_save_4" onclick="savefile(4)" hidden>4^</button>
+      <button id="btn_save_5" onclick="savefile(5)" hidden>5^</button>
     </div>
     <script>
       //document.getElementById('sideMenu').style.top = (window.innerHeight - MENUSIZE) + 'px';

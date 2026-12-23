@@ -5,21 +5,18 @@
     <meta name="viewport"
         content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width, height=device-height"
         charset="UTF-8" />
-    <link rel="stylesheet" href="ui_green.css" />
-    <style>
-    </style>
+    <link rel="stylesheet" href="css/theme.css" />
     <title>Dash-Ctrl</title>
 </head>
 
-<body>
-
-    <br>
+<body class="theme-ui page-dashctrl">
+    <div class="panel">
     <input id="filter_wipe" type="text"></input>
-    <button id="timerbtn" style="background-color: green;" type="button" onclick="startStopTimer()">start/stop
+    <button id="timerbtn" type="button" onclick="startStopTimer()">start/stop
         timer</button>
-    <br>
+    </div>
 
-    <div class="controlPart">
+    <div class="controlPart panel">
 
         <button onclick="stateAction(0)">S0</button>
         <button onclick="stateAction(1)">S1</button>
@@ -27,7 +24,7 @@
         <button onclick="stateAction(3)">S3</button>
         <button onclick="stateAction(4)">S4</button>
         <button onclick="stateAction(5)">S5</button>
-        <hr size="4" width="100%" color="transparent">
+        <hr>
 
         <button onclick="switchEditable()">Edit</button>
         <button onclick="rYAdd(2)">R+</button>
@@ -38,7 +35,7 @@
         <button onclick="shwa()">show</button>
         <button onclick="reloadState()">reload</button>
         <button id="start" onclick="btnonclick()">語音</button>
-        <hr size="4" width="100%" color="transparent">
+        <hr>
         <button onclick="controlParent('lyrics')">🎤</button>
         <button onclick="controlParent('Bible')">📖</button>
         <button onclick="controlParent('NIV')">NIV</button>
@@ -64,13 +61,11 @@
         <button onclick="controlParent('dBoard')">客制</button>
         <button onclick="controlParent('tabs')">頁籤</button>
 
-        <hr size="4" width="100%" color="transparent">
+        <hr>
 
     </div>
 
-    <div id="controlWin">
-
-    </div>
+    <div id="controlWin" class="panel"></div>
 
 </body>
 

@@ -1,0 +1,90 @@
+<!--
+<canvas id="c" width="1920" height="1080"></canvas>
+
+<script>
+
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+// 不填背景 → 保持透明
+
+const size = 5;
+ctx.strokeStyle = 'black';//"rgba(0,200,0,1.0)";
+ctx.lineWidth = 1;
+
+ctx.beginPath();
+
+for (let x = 0; x < canvas.width; x += size) {
+  ctx.moveTo(x, 0);
+  ctx.lineTo(x, canvas.height);
+  ctx.stroke();
+}
+
+ctx.closePath();
+
+</script>
+-->
+
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <style>
+
+        body {
+            margin: 0px;
+            background-color: rgb(150, 150, 150);
+        }
+
+
+    </style>
+    <title>歌詞</title>
+</head>
+
+<body>
+
+<canvas id="c" width="1920" height="1080"></canvas>
+
+</body>
+
+<script>
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+
+const w = canvas.width;
+const h = canvas.height;
+
+const img = ctx.createImageData(w, h);
+
+const data = img.data;
+
+// 每格大小
+const cell = 5;
+
+for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+        const index = (y * w + x) * 4;
+        const isBlack = x % cell == 0 || y % cell == 0;
+            /*
+            Math.floor(x / cell) %
+            2 ===
+            Math.floor(y / cell) %
+            2;
+            */
+
+        if (isBlack) {
+            data[index] = 0;       // R
+            data[index + 1] = 0;   // G
+            data[index + 2] = 0;   // B
+            data[index + 3] = 255; // A
+        } else {
+            // 保持透明
+            data[index + 3] = 0;
+        }
+    }
+}
+
+ctx.putImageData(img, 0, 0);
+</script>
+

@@ -10,62 +10,9 @@
     rel="stylesheet">
   
   <title>台北市中心神召會</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body, html {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      background-color: rgb(104, 104, 104);
-      font-family: sans-serif;
-      font-size: 20px;
-    }
-
-    a {
-	    color: #ffffff;
-	    font-size: 24px;
-	    margin: 1%;
-    }
-
-    .container {
-      display: flex;
-      flex-direction: row;
-      height: 100vh;
-      background-color: transparent;
-    }
-
-    .section {
-      flex: 1;
-      position: relative;
-      background-color: transparent;
-      border: none;
-    }
-
-    .content {
-      position: absolute;
-      inset: 5%;
-      color: #ffffff;
-      background-color: rgba(0, 0, 0, 0.2);
-      display: flex;
-      font-family: "LXGW WenKai Mono TC", generic-family;
-      border-radius: 20px;
-      /* align-items: center;
-      justify-content: center;
-      text-align: center;*/
-    }
-
-    /* 手機：改為上下排列 */
-    @media (max-width: 768px) {
-      .container {
-        flex-direction: column;
-      }
-    }
-  </style>
+    <link rel="stylesheet" href="css/theme.css" />
 </head>
-<body>
+<body class="theme-ui page-web">
 
   <div class="container">
     <div class="section">
@@ -90,9 +37,9 @@
     </div>
     <div class="section">
       <div class="content">
-        <iframe style="border:none;border-radius: 20px;"
+        <iframe
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3615.164380475081!2d121.51940071100881!3d25.02849497772749!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442a99bb29873f3%3A0xb4408608edf9cc5d!2zMTA25Y-w5YyX5biC5aSn5a6J5Y2A5p2t5bee5Y2X6Lev5LqM5q61OTXomZ8!5e0!3m2!1szh-TW!2stw!4v1754245896593!5m2!1szh-TW!2stw"
-          width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+          width="100%" height="100%" allowfullscreen="" loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </div>

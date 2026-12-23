@@ -6,40 +6,14 @@
 <head>
     <title>Camera</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
-    <style>
-        body {
-            margin: 0px;
-            height: 100%;
-            background-color: rgba(67, 67, 67, 1.0);
-        }
-
-        main {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-        }
-
-        ::-webkit-scrollbar {
-            display: none;
-        }
-
-        .fullbg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            
-        }
-    </style>
+    <link rel="stylesheet" href="../css/theme.css" />
 </head>
 
-<body>
+<body class="theme-stage page-ledbg">
     <!-- <div class="fullbg" id="image_container"></div> -->
     <!-- <video id="videoElement" width="300" height="200" hidden="true" style="background-color: #707000; opacity: 1.0;" autoplay></video> -->
     <div id="image_container">
-        <img src="./test/missile.gif" />';
+        <img src="./test/missile.gif" />
     </div>
     <p></p>
     <canvas id="canvas" width="400" height="200" ondrop="dropHandler(event)"

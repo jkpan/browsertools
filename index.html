@@ -88,143 +88,76 @@
 
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
-  <link rel="stylesheet" href="ui_green.css" />
-  <style>
-    body {
-      margin: 10px;
-    }
-
-    a {
-      color: #00ff00;
-    }
-
-    .fixed-text {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16em;
-      color: rgba(128, 128, 128, 0.2);
-      /* 文本颜色 */
-      z-index: -1;
-      background-color: transparent;
-      /* 背景色，使用rgba来设置背景色透明度 */
-    }
-
-    .slides {
-      position: fixed;
-      top: 10%;
-      left: 40%;
-      width: 55%;
-      height: 55%;
-      background-color: rgb(0, 0, 0);
-      color: #fff;
-      transition: top 0.3s;
-      z-index: 90;
-      border: none;
-    }
-
-    .right-to-left {
-      margin-right: 5%;
-      direction: rtl;
-      text-align: right;
-    }
-  </style>
+    <link rel="stylesheet" href="css/theme.css" />
 </head>
 
-<body>
+<body class="theme-ui page-index">
+  <div class="page">
+
   <div class="right-to-left">
     &nbsp;
-    <label id="__username" style="color:#0f0;" hidden="true"></label>
+    <label id="__username" hidden="true"></label>
     &nbsp;
-    <label id="__login" style="border: 1px solid #0f0;color: #00ff00;" hidden="true" onclick="login()">Sign in</label>
+    <label id="__login" hidden="true" onclick="login()">Sign in</label>
     &nbsp;
-    <label id="__logout" style="border: 1px solid #0f0;color: #00ff00" hidden="true" onclick="logout()">Sign out</label>
+    <label id="__logout" hidden="true" onclick="logout()">Sign out</label>
     &nbsp;
   </div>
-  <!-- <img src="./tmp/bg01.png"> -->
-  <!-- <div class="fixed-text">台北市中心神召會</div> -->
-  <!-- <div>✝︎</div> -->
-  <hr size="4" align="left" width="33%" color="#00aa00">
+
   <div class="slides" id="slidesDiv" hidden="true">
-    <iframe style="border: none;" width="100%" height="100%" id="slidesFrame"></iframe>
+    <iframe width="100%" height="100%" id="slidesFrame"></iframe>
   </div>
-  <p></p>
-  <p></p>
-  <button onclick="location.href='./newurl_slides.html'">翻頁即時內容</button>
-  <br>
-  <button onclick="location.href='./dashboard.html'">Dashboard客製投影綠幕</button>
-  <p></p>
-  <blockquote>
-    <a href="./subtitle/subtitle_b.html">聖經字幕</a>
-    <p></p>
-    <a href="./subtitle/subtitle_niv.html">Bible NIV </a>
-    <p></p>
-    <a href="./subtitle/subtitle.html">詩歌字幕</a>
-    <p></p>
-    <a href="./tools/effect.html">綜藝效果</a>
-    <p></p>
-    <a href="./led/clock.html">小時鐘</a>
-    <p></p>
-    <a href="./led/marquee_v.html">LED新聞跑馬燈</a>
-    <p></p>
-    <a href="./led/marquee.html">LED Board</a>
-    <blockquote>
-      <a href="./led/led.html">LED Board URL</a>
-    </blockquote>
-    <p></p>
-    <a id="camera_receive" href="./tools/camera_receive.html">Camera: receive</a>
-    <p></p>
-    <blockquote>
-      <a id="camera_main" href="./tools/camera_mobile.html">Camera: main</a>
-      <p></p>
-      <a id="camera_self" href="./tools/camera_mobile.html?camera=user">Camera: selfie</a>
-      <p></p>
-    </blockquote>
-    <p></p>
-  </blockquote>
-  <button onclick="location.href='./tabs.html'">頁籤模式</button>
-  <hr size="4" align="left" width="33%" color="#00aa00">
-  <p></p>
-  <button id="upload" onclick="location.href='./upload.html'">上傳檔案</button>
-  <p></p>
-  <button onclick="location.href='./subtitle/lyrics_admin.html'">歌詞總覽</button> - <a href="./subtitle/lyrics_text.html">所有的歌文字格式</a> - <button id="lyrics_admin" onclick="location.href='./subtitle/lyrics_admin.html?action=edit'">歌詞管理</button>
-  <p></p>
-  <a id="camera_self" href="./sceneCtrl.html">遠端控制切換</a>
-  <p></p>
-  <a id="camera_self" href="./seasontable.html">本季服事表</a>
-  <p></p>
-  <hr size="4" align="left" width="33%" color="#00aa00">
-  <!-- <a href="https://docs.google.com/presentation/d/e/2PACX-1vTACMqqdWpFOdQYp1x518Gl7Oy_AQdSHFsSewEcVFOF9LkxKO6d7SCTJl5mkgqPg291kcSEI9vPNq4b/pub?start=false&loop=false&delayms=3000">說明投影片</a> -->
-  <p></p>
-  <!--a href="">LED參數範例</a><p></p-->
-  <!--a href="javascript:embeddedUrl(LEDURL)">LED參數範例</a><p></p-->
-  <p></p>
-  <!-- <a id="icom" hidden="true" href="./_cmd_client.html" style="background-color: black;">text intercom</a> -->
-  <p></p>
-  <a href="javascript:embeddedUrl(HELPURL_EBDD)">說明投影片</a><br>
-  <a href="./demo.html">教學影片</a>
-  <p></p>
-  <p></p>
-  <a href="./tools/camera.html">Camera led</a>
-  <p></p>
-  <a href="./index_others.html">其他工具</a>
-  <!-- <a href="./dash.html?json=demo/dash_gif.json">TV Demo 2</a> -->
-  <p></p>
-  <a href="https://sites.google.com/site/instantfunmobile/">阿榮娛樂</a>
-  <p></p>
-  <hr size="4" align="left" width="33%" color="#00aa00">
-  <!-- <img src="./users/uploads/20250816/2025-07-0410.37.08.png"></img> -->
-  <!-- <img src="./users/uploads/20250816/截圖 2025-08-11 10.39.27.png"></img> -->
-  <!-- <img src="./users/uploads/20250816/%E6%88%AA%E5%9C%96%202025-08-11%2010.39.27.png"></img> -->
-  
-  <!-- <a href="./tools/camera_rtc.html">camera rtc</a> -->
-  <br>
-  <!-- <a href="./tools/camera_rtc_rec.html">rtc receiver</a> -->
+
+  <div class="panel">
+    <h2>投影</h2>
+    <div class="tiles">
+      <button class="tile btn-primary" onclick="location.href='./newurl_slides.html'">翻頁即時內容</button>
+      <button class="tile btn-primary" onclick="location.href='./dashboard.html'">Dashboard客製投影綠幕</button>
+      <button class="tile btn-primary" onclick="location.href='./tabs.html'">頁籤模式</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>字幕與效果</h2>
+    <div class="tiles">
+      <a class="tile" href="./subtitle/subtitle_b.html">聖經字幕</a>
+      <a class="tile" href="./subtitle/subtitle_niv.html">Bible NIV </a>
+      <a class="tile" href="./subtitle/subtitle.html">詩歌字幕</a>
+      <a class="tile" href="./tools/effect.html">綜藝效果</a>
+      <a class="tile" href="./led/clock.html">小時鐘</a>
+      <a class="tile" href="./led/marquee_v.html">LED新聞跑馬燈</a>
+      <a class="tile" href="./led/marquee.html">LED Board</a>
+      <a class="tile" href="./led/led.html">LED Board URL</a>
+      <a class="tile" id="camera_receive" href="./tools/camera_receive.html">Camera: receive</a>
+      <a class="tile" id="camera_main" href="./tools/camera_mobile.html">Camera: main</a>
+      <a class="tile" id="camera_self" href="./tools/camera_mobile.html?camera=user">Camera: selfie</a>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>檔案與管理</h2>
+    <div class="tiles">
+      <button class="tile" id="upload" onclick="location.href='./upload.html'">上傳檔案</button>
+      <button class="tile" onclick="location.href='./subtitle/lyrics_admin.html'">歌詞總覽</button>
+      <a class="tile" href="./subtitle/lyrics_text.html">所有的歌文字格式</a>
+      <button class="tile" id="lyrics_admin" onclick="location.href='./subtitle/lyrics_admin.html?action=edit'">歌詞管理</button>
+      <a class="tile" id="camera_self" href="./sceneCtrl.html">遠端控制切換</a>
+      <a class="tile" id="camera_self" href="./seasontable.html">本季服事表</a>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>說明與其他</h2>
+    <div class="tiles">
+      <a class="tile" href="javascript:embeddedUrl(HELPURL_EBDD)">說明投影片</a>
+      <a class="tile" href="./demo.html">教學影片</a>
+      <a class="tile" href="./tools/camera.html">Camera led</a>
+      <a class="tile" href="./index_others.html">其他工具</a>
+      <a class="tile" href="https://sites.google.com/site/instantfunmobile/">阿榮娛樂</a>
+    </div>
+  </div>
+
+  </div>
 </body>
 
 </html>

@@ -15,94 +15,11 @@
   <meta name="viewport"
     content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width, height=device-height"
     charset="UTF-8" />
-  <link rel="stylesheet" href="ui_green.css" />
-  <style>
-    .menuButton {
-      background-color: transparent;
-      border-color: #00ff00;
-      color: rgb(0, 255, 0);
-      border-radius: 4px;
-      opacity: 0.33;
-      position: fixed;
-      z-index: 100;
-    }
-
-    ::-webkit-scrollbar {
-      display: none;
-    }
-
-    .wrapper {
-      gap: 0px;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      position: fixed;
-    }
-
-    .container {
-
-      width: 100%;
-      height: 100%;
-
-      position: absolute;
-      left: 0;
-      top: 0;
-
-      display: flex;
-
-      /* 过渡动画 */
-      transition: opacity 0.5s;
-
-      transform-origin: 0% 0%;
-      transform: rotate(0deg);
-
-      overflow-y: hidden;
-      overflow-x: hidden;
-    }
-
-    .sideMenu {
-
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
-      grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
-
-      position: fixed;
-
-      top: 0;
-      left: 0px;
-      /* 初始位置在左侧屏幕外 */
-      width: 100%;
-      height: 80px;
-      background-color: rgb(0, 90, 0);
-      color: #fff;
-
-      transition: top 0.3s;
-      /* 添加过渡效果 */
-      z-index: 90;
-    }
-
-    .btncontainer {
-      grid-column: 1 / 11;
-      grid-row: 1 / 11;
-      direction: ltr;
-      text-align: left;
-    }
-
-    .right-to-left {
-      grid-column: 8 / 11;
-      grid-row: 2 / 10;
-      direction: rtl;
-      text-align: right;
-    }
-
-    label {
-      color: #00ee00;
-    }
-  </style>
+    <link rel="stylesheet" href="css/theme.css" />
   <title>Tabs</title>
 </head>
 
-<body>
+<body class="theme-stage page-tabs">
 
   <div class="wrapper" style="background-color: #000000; opacity: 1.0;">
     <div id="content_1" class="container" style="background-color: transparent;margin: 0px;opacity: 1.0;">
@@ -144,7 +61,7 @@
       &nbsp;
       &nbsp;
       &nbsp;
-      <label style="color: #00ee00;">|</label>
+      <label>|</label>
       <button id="btn_1" onclick="switchFunction(1)">1</button>
       <button id="btn_2" onclick="switchFunction(2)">2</button>
       <button id="btn_3" onclick="switchFunction(3)">3</button>
@@ -156,41 +73,41 @@
       &nbsp;
       &nbsp;
       &nbsp;
-      <label style="color: #00ee00;">|</label>
+      <label>|</label>
       <button onclick="reloadFrame()">R</button>
       <button onclick="openCtrl()">C</button>
       <button id="aBtn" onclick="setSlideAnim()">a1</button>
-      <label style="color: #00ee00;">|</label>
-      <button class="button2" id="btn_preload_1" onclick="preload(1)">#1</button>
-      <button class="button2" id="btn_preload_2" onclick="preload(2)">#2</button>
-      <button class="button2" id="btn_preload_3" onclick="preload(3)">#3</button>
-      <button class="button2" id="btn_preload_4" onclick="preload(4)">#4</button>
-      <button class="button2" id="btn_preload_5" onclick="preload(5)">#5</button>
+      <label>|</label>
+      <button id="btn_preload_1" onclick="preload(1)">#1</button>
+      <button id="btn_preload_2" onclick="preload(2)">#2</button>
+      <button id="btn_preload_3" onclick="preload(3)">#3</button>
+      <button id="btn_preload_4" onclick="preload(4)">#4</button>
+      <button id="btn_preload_5" onclick="preload(5)">#5</button>
       <button onclick="loadJson()">#file</button>
       <button onclick="downloadExpJson()">#export</button>
-      <label style="color: #00ee00;">|</label>
-      <button id="saveBtn" class="button2" onclick="savefileByname()" hidden="true">save</button>
-      <label style="color: #00ee00;">-</label>
+      <label>|</label>
+      <button id="saveBtn" onclick="savefileByname()" hidden="true">save</button>
+      <label>-</label>
       <label id="preload_name"></label>
-      <label style="color: #00ee00;">-</label>
-      <button class="button2" id="saveasBtn" onclick="saveAsAction()" style="width:auto">save as</button>
+      <label>-</label>
+      <button id="saveasBtn" onclick="saveAsAction()" style="width:auto">save as</button>
 
-      <button class="button2" id="btn_save_1" onclick="savefile(1)" hidden>1^</button>
-      <button class="button2" id="btn_save_2" onclick="savefile(2)" hidden>2^</button>
-      <button class="button2" id="btn_save_3" onclick="savefile(3)" hidden>3^</button>
-      <button class="button2" id="btn_save_4" onclick="savefile(4)" hidden>4^</button>
-      <button class="button2" id="btn_save_5" onclick="savefile(5)" hidden>5^</button>
+      <button id="btn_save_1" onclick="savefile(1)" hidden>1^</button>
+      <button id="btn_save_2" onclick="savefile(2)" hidden>2^</button>
+      <button id="btn_save_3" onclick="savefile(3)" hidden>3^</button>
+      <button id="btn_save_4" onclick="savefile(4)" hidden>4^</button>
+      <button id="btn_save_5" onclick="savefile(5)" hidden>5^</button>
 
 
-      <button style="opacity: 0.33;" onclick="sideClick()">x</button>
+      <button onclick="sideClick()">x</button>
     </div>
     <div class="right-to-left">
       &nbsp;
       <label id="__username" hidden="true"></label>
       &nbsp;
-      <label id="__login" style="border: 1px solid #0f0;" hidden="true" onclick="login()">Sign in</label>
+      <label id="__login" hidden="true" onclick="login()">Sign in</label>
       &nbsp;
-      <label id="__logout" style="border: 1px solid #0f0;" hidden="true" onclick="logout()">Sign out</label>
+      <label id="__logout" hidden="true" onclick="logout()">Sign out</label>
       &nbsp;
     </div>
 
