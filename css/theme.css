@@ -39,6 +39,12 @@
     --font: "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
 }
 
+/*--font: "Arial";*/
+/* -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; */
+/*--font: "LXGW WenKai Mono TC", "Noto Serif TC", "Shippori Antique B1", "Mochiy Pop One";*/
+/* "Microsoft JhengHei" */
+/* "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif; */
+
 /* ---------- 2. 基礎 ---------- */
 * { box-sizing: border-box; }
 
