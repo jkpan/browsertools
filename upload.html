@@ -1,4 +1,5 @@
 <script type="text/javascript" src="login.js" charset="UTF-8"></script>
+<script type="text/javascript" src="common.js" charset="UTF-8"></script>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,8 +10,6 @@
     <title>上傳要用的檔案</title>
     
     <link rel="stylesheet" href="css/theme.css" />
-
-    
 
 </head>
 
@@ -44,11 +43,10 @@
             <button onclick="listFolder()" id="reload">重新載入</button>
             <button onclick="download()">檔案下載</button>
             <button onclick="deleteFile()" id="delbtn">刪除</button>
+            <button onclick="copyUrl()">copy URL</button>
             <p></p>
             <label id="selfile">--</label><br>
         </div>
-
-
         <div id="divfolder" class="left">
             <div id="togglediv" class="toggle-group" data-group="1">
             </div>
@@ -119,6 +117,10 @@
                 }, (err) => {
                     alert('fail');
                 });
+        }
+
+        function copyUrl() {
+            copyToBoard(activeFile);
         }
 
         function deleteFile() {
@@ -254,7 +256,7 @@
             const array = activeFile.split("/");
             let filename = array[array.length - 1];
             //selfile.innerHTML = decodeURIComponent(new URL(activeFile).pathname);
-            selfile.innerHTML = decodeURIComponent(filename) + '<br>' + activeFile;
+            selfile.innerHTML = decodeURIComponent(filename);// + '<br>' + activeFile;
         }
 
         function createFileButton(path, fn) { //{ text, imgSrc, onClick, title }) {
