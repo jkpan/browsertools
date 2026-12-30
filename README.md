@@ -233,3 +233,6 @@ sudo systemctl status certbot.timer
 [nginx]
 /etc/nginx/nginx.conf
 client_max_body_size 100m; 允许上传最大100MB 的文件. 
+
+
+ssh -o ServerAliveInterval=30 tpcaog@tpcaog.org.tw
