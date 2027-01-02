@@ -1,49 +1,267 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172c3a">
+  <meta name="description" content="台北市中心神召會 — 在城市中心，一起敬拜、連結與成長。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC&family=Mochiy+Pop+One&family=Noto+Serif+TC:wght@200..900&family=Shippori+Antique+B1&display=swap"
-    rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@500;600;700;800&display=swap" rel="stylesheet">
   <title>台北市中心神召會</title>
-    <link rel="stylesheet" href="css/theme.css" />
+  <style>
+    :root {
+      --ink: #20313a;
+      --muted: #66777b;
+      --deep: #172c3a;
+      --deep-2: #244653;
+      --gold: #d5ad70;
+      --cream: #f7f5ef;
+      --paper: #fffefa;
+      --line: rgba(32,49,58,.12);
+      --shadow: 0 18px 55px rgba(25,43,49,.10);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: "Noto Sans TC", sans-serif;
+      line-height: 1.8;
+    }
+    a { color: inherit; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,254,250,.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      width: min(1160px, calc(100% - 44px)); min-height: 76px;
+      margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; letter-spacing: .04em; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border-radius: 14px; color: var(--gold); background: var(--deep); font-size: 23px;
+    }
+    .brand small { display: block; color: var(--muted); font-size: 10px; letter-spacing: .18em; line-height: 1.3; font-weight: 600; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { text-decoration: none; font-size: 14px; color: #526269; transition: color .2s; }
+    .nav-links a:hover { color: #a8793e; }
+    .nav-links .nav-visit { padding: 9px 17px; color: white; background: var(--deep); border-radius: 999px; }
+    .hero {
+      min-height: 570px; position: relative; overflow: hidden; display: grid; place-items: center;
+      color: white; text-align: center; padding: 90px 22px;
+      background:
+        linear-gradient(115deg, rgba(17,38,49,.93), rgba(28,57,66,.78)),
+        radial-gradient(ellipse at 78% 22%, rgba(213,173,112,.38), transparent 36%),
+        linear-gradient(135deg, #294c56, #132936);
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; border: 1px solid rgba(231,204,159,.22);
+      border-radius: 50%; width: 480px; height: 480px; right: -130px; top: -190px;
+    }
+    .hero::after { width: 650px; height: 650px; right: -210px; top: -275px; }
+    .hero-inner { position: relative; z-index: 1; max-width: 760px; }
+    .eyebrow { color: #e3c493; font-size: 12px; font-weight: 700; letter-spacing: .28em; margin: 0 0 18px; }
+    h1, h2, h3 { font-family: "Noto Serif TC", serif; }
+    h1 { margin: 0; font-size: clamp(37px, 6vw, 68px); line-height: 1.35; letter-spacing: .08em; font-weight: 700; }
+    .hero p:not(.eyebrow) { margin: 20px auto 30px; max-width: 560px; color: rgba(255,255,255,.78); font-size: 16px; }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 23px; border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 700;
+      transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-gold { background: var(--gold); color: #25343a; }
+    .button-outline { color: white; border: 1px solid rgba(255,255,255,.5); }
+    .social-strip { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .social-inner {
+      width: min(900px, calc(100% - 40px)); margin: auto; min-height: 88px;
+      display: flex; justify-content: center; align-items: center; gap: clamp(18px, 5vw, 58px); flex-wrap: wrap;
+    }
+    .social-inner a { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: #526269; font-size: 14px; font-weight: 700; }
+    .social-inner a:hover { color: #a8793e; }
+    .social-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #f0eee7; font-size: 16px; }
+    .section { padding: 88px 22px; }
+    .section-inner { width: min(1060px, 100%); margin: auto; }
+    .section-heading { text-align: center; margin-bottom: 42px; }
+    .section-heading .eyebrow { color: #a8793e; margin-bottom: 8px; }
+    .section-heading h2 { font-size: clamp(27px, 4vw, 39px); margin: 0; letter-spacing: .06em; }
+    .section-heading p { margin: 12px auto 0; color: var(--muted); max-width: 620px; font-size: 14px; }
+    .welcome-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 54px; align-items: center; }
+    .welcome-copy h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.5; margin: 0 0 20px; }
+    .welcome-copy p { color: var(--muted); margin: 0 0 15px; }
+    .welcome-art {
+      min-height: 350px; border-radius: var(--radius); overflow: hidden; position: relative;
+      display: grid; place-items: center; color: #f4dfbd; text-align: center;
+      background: radial-gradient(circle at 50% 42%, rgba(213,173,112,.30), transparent 28%), linear-gradient(145deg, #345661, #172f3b);
+      box-shadow: var(--shadow);
+    }
+    .welcome-art::before { content: ""; position: absolute; width: 240px; height: 240px; border: 1px solid rgba(238,213,174,.35); border-radius: 50%; }
+    .welcome-art::after { content: ""; position: absolute; width: 190px; height: 190px; border: 1px solid rgba(238,213,174,.22); border-radius: 50%; }
+    .cross-art { position: relative; z-index: 1; font-family: Georgia, serif; font-size: 112px; font-weight: 200; line-height: 1; }
+    .art-caption { position: absolute; bottom: 27px; z-index: 1; font-size: 11px; letter-spacing: .3em; color: rgba(255,255,255,.68); }
+    .values { background: var(--paper); }
+    .value-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .value-card { padding: 30px 25px; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+    .value-number { color: #b58b53; font-family: Georgia, serif; font-size: 13px; letter-spacing: .15em; }
+    .value-card h3 { margin: 9px 0 8px; font-size: 21px; }
+    .value-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .visit { background: #edf0ed; }
+    .visit-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 25px; align-items: stretch; }
+    .address-card { padding: 36px; background: var(--deep); color: white; border-radius: var(--radius); display: flex; flex-direction: column; justify-content: center; }
+    .address-card .eyebrow { margin-bottom: 12px; }
+    .address-card h2 { margin: 0 0 16px; font-size: 29px; }
+    .address-line { display: flex; gap: 12px; align-items: flex-start; color: rgba(255,255,255,.8); }
+    .address-line strong { color: white; }
+    .address-card .button { align-self: flex-start; margin-top: 24px; }
+    .map-frame { min-height: 390px; overflow: hidden; border-radius: var(--radius); background: #ddd; box-shadow: var(--shadow); }
+    .map-frame iframe { width: 100%; height: 100%; min-height: 390px; border: 0; display: block; }
+    .footer { padding: 34px 22px; color: rgba(255,255,255,.65); background: #122631; }
+    .footer-inner { width: min(1060px, 100%); margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 12px; }
+    .footer strong { color: white; font-size: 14px; }
+    .footer a { color: #e1c18f; text-decoration: none; }
+    @media (max-width: 760px) {
+      .nav { min-height: 68px; width: min(100% - 30px, 1160px); }
+      .nav-links { gap: 13px; }
+      .nav-links a { font-size: 12px; }
+      .nav-links a:not(.nav-visit) { display: none; }
+      .hero { min-height: 510px; }
+      .section { padding: 66px 20px; }
+      .welcome-grid, .visit-grid { grid-template-columns: 1fr; gap: 28px; }
+      .welcome-art { min-height: 270px; }
+      .value-grid { grid-template-columns: 1fr; }
+      .address-card { padding: 29px; }
+      .map-frame, .map-frame iframe { min-height: 330px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
-<body class="theme-ui page-web">
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="主要導覽">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">✝</span>
+        <span>台北市中心神召會<small>TAIPEI CITY CENTER ASSEMBLY OF GOD</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">認識我們</a>
+        <a href="#community">信仰生活</a>
+        <a href="#visit">交通位置</a>
+        <a class="nav-visit" href="#visit">來到教會</a>
+      </div>
+    </nav>
+  </header>
 
-  <div class="container">
-    <div class="section">
-      <div class="content">
-        <div width="100%" hidden="100%">
-          <!-- <iframe width="100%" height="100%" src="https://proj.tpcaog.org.tw/tools/matrix_psalms.html"> -->
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <p class="eyebrow">WELCOME · WORSHIP · GROW</p>
+        <h1>在城市中心<br>遇見愛與盼望</h1>
+        <p>歡迎來到台北市中心神召會。願這裡成為你認識信仰、彼此連結，並在生活中經歷盼望的地方。</p>
+        <div class="hero-actions">
+          <a class="button button-gold" href="#visit">認識我們的位置 <span aria-hidden="true">→</span></a>
+          <a class="button button-outline" href="https://www.youtube.com/@TPCAOG" target="_blank" rel="noopener">觀看影音分享</a>
         </div>
-        <blockquote>
-          ✝︎ 台北市中心神召會
-          <hr>
-          <p></p>
-          ▶️ <a href="https://www.youtube.com/@TPCAOG">YT</a>
-          <p></p>
-          🅾️ <a href="https://www.instagram.com/tpcaog/">IG</a>
-          <p></p>
-          🅵 <a href="https://www.facebook.com/tpcaog">FB</a>
-          <p></p>
-          🅱︎ <a href="https://tpcaog.blogspot.com">blog</a>
-          <br>
-        </blockquote>
       </div>
-    </div>
-    <div class="section">
-      <div class="content">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3615.164380475081!2d121.51940071100881!3d25.02849497772749!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442a99bb29873f3%3A0xb4408608edf9cc5d!2zMTA25Y-w5YyX5biC5aSn5a6J5Y2A5p2t5bee5Y2X6Lev5LqM5q61OTXomZ8!5e0!3m2!1szh-TW!2stw!4v1754245896593!5m2!1szh-TW!2stw"
-          width="100%" height="100%" allowfullscreen="" loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
-    </div>
-  </div>
+    </section>
 
+    <div class="social-strip" aria-label="教會社群連結">
+      <div class="social-inner">
+        <a href="https://www.youtube.com/@TPCAOG" target="_blank" rel="noopener"><span class="social-icon">▶</span> YouTube</a>
+        <a href="https://www.instagram.com/tpcaog/" target="_blank" rel="noopener"><span class="social-icon">◎</span> Instagram</a>
+        <a href="https://www.facebook.com/tpcaog" target="_blank" rel="noopener"><span class="social-icon">f</span> Facebook</a>
+        <a href="https://tpcaog.blogspot.com" target="_blank" rel="noopener"><span class="social-icon">✎</span> Blog</a>
+      </div>
+    </div>
+
+    <section class="section" id="about">
+      <div class="section-inner welcome-grid">
+        <div class="welcome-copy">
+          <p class="eyebrow">A PLACE TO BELONG</p>
+          <h2>不論從哪裡來，<br>都歡迎你一起走。</h2>
+          <p>教會不只是一個聚會的地方，也是一群人彼此關心、分享生命、一起成長的群體。</p>
+          <p>如果你正在尋找信仰、想更多認識耶穌，或只是想找個地方安靜一下，歡迎透過我們的社群與教會聯繫。</p>
+          <a class="button button-gold" style="margin-top:12px" href="https://www.facebook.com/tpcaog" target="_blank" rel="noopener">與我們聯繫 →</a>
+        </div>
+        <div class="welcome-art" role="img" aria-label="十字架意象與溫暖光芒">
+          <div class="cross-art">†</div>
+          <div class="art-caption">FAITH · HOPE · LOVE</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section values" id="community">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">OUR COMMUNITY</p>
+          <h2>一起經歷信仰生活</h2>
+          <p>在敬拜、分享與彼此陪伴中，讓信仰成為每天生活的一部分。</p>
+        </div>
+        <div class="value-grid">
+          <article class="value-card">
+            <span class="value-number">01 / WORSHIP</span>
+            <h3>敬拜與親近神</h3>
+            <p>預備心聆聽、禱告與敬拜，在忙碌的城市生活中重新得力。</p>
+          </article>
+          <article class="value-card">
+            <span class="value-number">02 / CONNECT</span>
+            <h3>彼此連結</h3>
+            <p>用真誠的關懷建立關係，在群體中分享生活、互相扶持。</p>
+          </article>
+          <article class="value-card">
+            <span class="value-number">03 / GROW</span>
+            <h3>持續成長</h3>
+            <p>透過聖經與生活實踐，一起學習，在信仰旅程中不斷前行。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section visit" id="visit">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">COME AND VISIT</p>
+          <h2>找到我們，期待與你相見</h2>
+          <p>教會位於台北市大安區，歡迎按地圖規劃前往路線。</p>
+        </div>
+        <div class="visit-grid">
+          <div class="address-card">
+            <p class="eyebrow">OUR LOCATION</p>
+            <h2>台北市中心神召會</h2>
+            <div class="address-line">
+              <span aria-hidden="true">📍</span>
+              <div><strong>教會地址</strong><br>台北市大安區杭州南路95號</div>
+            </div>
+            <a class="button button-gold" href="https://www.google.com/maps/dir/?api=1&destination=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E6%9D%AD%E5%B7%9E%E5%8D%97%E8%B7%AF95%E8%99%9F" target="_blank" rel="noopener">Google 地圖導航 ↗</a>
+          </div>
+          <div class="map-frame">
+            <iframe
+              title="台北市中心神召會 Google 地圖位置"
+              src="https://www.google.com/maps?q=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E6%9D%AD%E5%B7%9E%E5%8D%97%E8%B7%AF95%E8%99%9F&output=embed"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <strong>✝ 台北市中心神召會</strong>
+      <span>台北市大安區杭州南路95號</span>
+      <span>© 台北市中心神召會</span>
+    </div>
+  </footer>
 </body>
 </html>
